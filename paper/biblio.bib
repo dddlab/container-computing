@@ -720,3 +720,41 @@ keywords = {cloud computing, computer architecture, computer interfaces, contain
 location = {Boston, MA, USA},
 series = {PEARC '21}
 }
+
+
+@inproceedings{dolstra_nixos_2008,
+	address = {New York, NY, USA},
+	series = {{ICFP} '08},
+	title = {{NixOS}: a purely functional {Linux} distribution},
+	isbn = {978-1-59593-919-7},
+	shorttitle = {{NixOS}},
+	url = {https://dl.acm.org/doi/10.1145/1411204.1411255},
+	doi = {10.1145/1411204.1411255},
+	abstract = {Existing package and system configuration management tools suffer from an imperative model, where system administration actions such as upgrading packages or changes to system configuration files are stateful: they destructively update the state of the system. This leads to many problems, such as the inability to roll back changes easily, to run multiple versions of a package side-by-side, to reproduce a configuration deterministically on another machine, or to reliably upgrade a system. In this paper we show that we can overcome these problems by moving to a purely functional system configuration model. This means that all static parts of a system (such as software packages, configuration files and system startup scripts) are built by pure functions and are immutable, stored in a way analogously to a heap in a purely function language. We have implemented this model in NixOS, a non-trivial Linux distribution that uses the Nix package manager to build the entire system configuration from a purely functional specification.},
+	urldate = {2026-12-02},
+	booktitle = {Proceedings of the 13th {ACM} {SIGPLAN} international conference on {Functional} programming},
+	publisher = {Association for Computing Machinery},
+	author = {Dolstra, Eelco and Löh, Andres},
+	month = sep,
+	year = {2008},
+	keywords = {nix, NixOS, package management, purely functional deployment model, purely functional language, software deployment, system configuration management},
+	pages = {367--378},
+	file = {Full Text PDF:/Users/ronaldas/Zotero/storage/D6HY5IZT/Dolstra and Löh - 2008 - NixOS a purely functional Linux distribution.pdf:application/pdf},
+}
+
+@inproceedings{dolstra_integrating_2003,
+	address = {Berlin, Heidelberg},
+	title = {Integrating {Software} {Construction} and {Software} {Deployment}},
+	isbn = {978-3-540-39195-1},
+	doi = {10.1007/3-540-39195-9_8},
+	abstract = {Classically, software deployment is a process consisting of building the software, packaging it for distribution, and installing it at the target site. This approach has two problems. First, a package must be annotated with dependency information and other meta-data. This to some extent overlaps with component dependencies used in the build process. Second, the same source system can often be built into an often very large number of variants. The distributor must decide which element(s) of the variant space will be packaged, reducing the flexibility for the receiver of the package. In this paper we show how building and deployment can be integrated into a single formalism. We describe a build manager called Maak that can handle deployment through a sufficiently general module system. Through the sharing of generated files, a source distribution transparently turns into a binary distribution, removing the dichotomy between these two modes of deployment. In addition, the creation and deployment of variants becomes easy through the use of a simple functional language as the build formalism.},
+	language = {en},
+	booktitle = {Software {Configuration} {Management}},
+	publisher = {Springer},
+	author = {Dolstra, Eelco},
+	editor = {Westfechtel, Bernhard and van der Hoek, André},
+	year = {2003},
+	keywords = {Binary Package, Deployment Strategy, Software Product Line, Source Distribution, Source Tree},
+	pages = {102--117},
+	file = {Full Text PDF:/Users/ronaldas/Zotero/storage/UHRN3GZP/Dolstra - 2003 - Integrating Software Construction and Software Deployment.pdf:application/pdf},
+}

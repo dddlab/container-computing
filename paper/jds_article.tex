@@ -183,7 +183,7 @@ While standard container image URL format is \lstinline{registry/namespace/image
 
 %We will be using Docker Hub, a container registry of prebuilt container images including operating systems, databases, web servers, programming languages, and more.
 
-\begin{figure}[b!]
+\begin{figure}[t!]
     \centering
     \begin{subfigure}[b]{0.32\textwidth}
         \centering
@@ -309,7 +309,7 @@ To improve interactive development, dev containers can be further configured to 
 \inputminted[breaklines, firstline=12, lastline=25]{json}{./examples/.devcontainer/3-jupyter/devcontainer.json}
 Here we see how settings such as the default \proglang{Python} interpreter and the \proglang{R} terminal can be configured, and VS Code extensions can be automatically installed after the dev container is instantiated. 
 
-\begin{figure}[b!]
+\begin{figure}[t!]
     \centering
     \includegraphics[width=0.8\textwidth]{./imgs/jupyterlab-rstudio.png}
     \caption{JupyterLab and RStudio interfaces from the dev container setup given in Section \ref{subsec:jupyter-devcontainers}.}
@@ -354,7 +354,7 @@ In general, projects using dev containers are easily portable because they requi
 \subsection{Accounting for Hardware Differences: CPUs and GPUs}
 \label{subsec:dealing-with-cpus-gpus}
 
-\begin{figure}[t]
+\begin{figure}[b!]
     \centering
     \begin{subfigure}[t]{0.34\textwidth}
         \centering
@@ -481,9 +481,9 @@ Operating system packages behave differently. Distributions retire old package v
 Building and testing containers can be automated through Continuous Integration/Continuous Delivery (CI/CD) pipelines, which help minimize human error and generally strengthen reproducibility. Beyond container workflows, automation can also streamline other stages of the research lifecycle, such as building, testing, and publishing software packages; generating websites and documentation (e.g., with Quarto \citep{zotero-item-3658} or similar tools); and even validating research reproducibility through end-to-end testing (e.g., with Snakemake \citep{zotero-item-3655}). CI/CD is prevalent in the software development community generally \citep{Kinsman2021,Nguyen2024} and is also gaining popularity in research software development \citep{Gold2024,Pachev2022,Hester2021,Beaulieu-Jones2017,Krafczyk2019}. 
 
 \begin{sloppypar}
-A natural application of GitHub's CI/CD system, GitHub Actions \citep{GitHub}, is the automated building and publishing of custom container images from dev container configuration files. We illustrate a portion of a workflow that constructs a dev container image based on the Jupyter environment configuration described in Section~\ref{subsec:jupyter-devcontainers}:
-\inputminted[breaklines, firstline=27, lastline=29]{yaml}{./examples/.github/workflows/build-images.yml}
-The Action \texttt{devcontainers/ci}, provided by the Development Container Project \citep{Microsoft2024}, replicates the build process ordinarily carried out within VS Code. If \texttt{devcontainer.json} supplies additional content to the container or sets environmental variables, \texttt{devcontainers/ci} is needed to build the container. However, if the \texttt{Dockerfile} alone specifies the complete research software stack, the \texttt{docker/build-push-action} can be used instead. The example referred to above triggers (e.g., by a new commit to a designated path) the workflow which builds the container and passes a validation command to verify all possible dev container builds. This action is then integrated into an end-to-end action that is triggered on a versioned release. It builds, verifies, and \textit{publishes} the dev containers, compiles this very manuscript with the latest \TeX source, and uploads a semantically versioned release with all artifacts and updated manuscript attached. Automating the container build through CI/CD offers several advantages: end-to-end testing of research workflows \citep{Beaulieu-Jones2017}, reuse as a multi-architecture base image for other containers, and conversion into an Apptainer container, as demonstrated in our supplementary GitHub repository.
+A natural application of GitHub's CI/CD system, GitHub Actions \citep{GitHub}, is the automated building and publishing of custom container images from dev container configuration files. We illustrate a portion of a workflow that constructs dev container images based on some of the configurations described in Section~\ref{sec:research-computing-devcontainers}:
+\inputminted[breaklines, firstline=58, lastline=61]{yaml}{./examples/.github/workflows/build-images.yml}
+The Action \texttt{devcontainers/ci}, provided by the Development Container Project \citep{Microsoft2024}, replicates the build process ordinarily carried out within VS Code. If \texttt{devcontainer.json} supplies additional content to the container or sets environmental variables, \texttt{devcontainers/ci} is needed to build the container. However, if the \texttt{Dockerfile} alone specifies the complete research software stack, the \texttt{docker/build-push-action} can be used instead. The example above shows a workflow triggered by a push to a designated path. It generates a matrix of container configurations and runs a validation job for each combination to verify the dev container builds. This action is then integrated into an end-to-end action that is triggered on a versioned release. It builds, verifies, and \textit{publishes} the dev containers, compiles this very manuscript with the latest \LaTeX{} source, and uploads a semantically versioned release with all artifacts and updated manuscript attached. Automating the container build through CI/CD offers several advantages: end-to-end testing of research workflows \citep{Beaulieu-Jones2017}, reuse as a multi-architecture base image for other containers, and conversion into an Apptainer container, as demonstrated in our supplementary GitHub repository.
 %Listing~\ref{lst-apptainer-conversion} found in Appendix~\ref{sec:appendix-hpc}.
 \end{sloppypar}
 
