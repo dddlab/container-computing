@@ -1,0 +1,791 @@
+\documentclass[linenumber]{jdsart}
+
+\volume{0}
+\issue{0}
+\pubmonth{Month}
+\pubyear{Year}
+\articletype{research-article}
+\doi{0000}
+\firstpage{1}
+\lastpage{6}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{defin}{Definition}
+\hyphenation{de-si-de-rium}
+
+\usepackage{minted}%
+\usepackage{listings}%
+\usepackage{subcaption}%
+\usepackage{multirow}%
+
+\makeatletter
+\lstdefinestyle{mystyle}{
+  basicstyle=%
+    \ttfamily
+    \color{black}%
+    \lst@ifdisplaystyle\scriptsize\fi
+}
+\makeatother
+
+\lstset{style=mystyle, breaklines=true, columns=fullflexible, keepspaces=true}
+
+\setminted{style=bw}
+
+%% new custom commands
+\newcommand{\class}[1]{`\code{#1}'}
+\newcommand{\fct}[1]{\code{#1()}}
+\newcommand{\tofix}[1]{\textcolor{red}{(#1!!!)}}
+\newenvironment{mplst}{\captionsetup{type=listing}}{}
+
+
+\begin{document}
+\begin{frontmatter}
+%\pretitle{}
+
+\title{Container-driven Reproducible Research with Development Containers}
+\runtitle{Container-driven Reproducible Research with Development Containers}
+
+\author[1]{\inits{RP.}\fnms{Ronaldas Paulius} \snm{Lencevi\v{c}ius}\thanksref{c1}\ead{ronaldas@ucsb.edu}}
+\author[1,2]{\inits{SY.}\fnms{Sang-Yun} \snm{Oh}}
+% \thanksref{f1}
+\thankstext[type=corresp,id=c1]{Corresponding author.}
+% \thankstext[id=f1]{The journal does not allow footnote except the author information on
+% the first page.}
+\address[1]{Department of Statistics \& Applied Probability, \institution{University of California, Santa Barbara}, \cny{USA}}
+\address[2]{Scientific Data Division, \institution{Lawrence Berkeley National Laboratory}, \cny{USA}}
+
+\begin{abstract} % avoid notations; avoid citations; no exceeding 250 words 
+Container technologies have become essential for enhancing research reproducibility, but their adoption requires substantial technical expertise or institutional IT support. The development container (dev container) specification lowers this barrier by providing a standardized and accessible approach to containerized research workflows. In this work, we present practical guidance on using dev containers with Visual Studio Code to streamline the configuration of computational environments across common research platforms, including \proglang{MATLAB}, \proglang{Python}, and \proglang{R}. We further examine hardware considerations such as CPU architectures, GPU acceleration, deployment on remote virtual machines, and integration with high-performance computing systems. By enabling researchers to work in everyday containerized environments, dev containers reduce the burden of assembling reproducibility artifacts at publication time. We conclude with best practice recommendations that simplify the distribution of research compendia for authors and minimize the effort required by readers to reproduce computational results.
+\end{abstract}
+
+\begin{keywords} % Alphabetical; not to repeat anything in the title 
+\kwd{containerization}
+\kwd{Docker}
+\kwd{reproducibility}
+\end{keywords}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Reproducibility efforts in computational research come in many forms that range from simply including code with research, following good code practices, or using language-specific reproducibility tools such as package managers \citep{Buckheit1995, gentleman2007statistical, gandrud2018reproducible, national_academies_of_sciences_engineering_and_medicine_reproducibility_2019}. Computational software environments are foundational to reproducible code and data analysis, which in turn determines the reproducibility of research articles \citep{Steeves2017}. Despite this critical importance, identifying the exact hardware and software requirements for reproducibility is often challenging for domain scientists. In practice, the complexities of modern software libraries and their dependencies often necessitate a full specification of the computational environment through virtualization, including the operating system, to reliably replicate a software stack.
+
+Perhaps the most well-known option is virtual machines (VMs), which emulate a physical computer, including the operating system, software, and data. The main benefit of complete software emulation of computer hardware is the complete isolation of virtual machine contents from the host operating system. Conversely, using VMs can be a costly solution for creating and using research environments due to their large size and significant processor/memory overhead incurred from hardware emulation \citep{Felter2015}. %Additionally, the software stack installation still involves manual setup and updates, which require sysadmin expertise and significant effort to maintain over time.
+
+% \begin{figure}[t]
+%     \centering
+%     \includegraphics[width=0.5\textwidth]{./imgs/reproducibility-pyramid.png}
+%     \caption{The reproducibility pyramid with the environment being the bedrock of the computational research process. Image source: \citet{Steeves2017}.}
+%     \label{fig:pyramid} 
+% \end{figure}
+
+As an alternative to virtual machines, containerization emerged as a more lightweight alternative during the 2010s. Containers share core components with the host operating system, reducing resource overhead compared to VMs. For this reason, containerization is referred to as an OS-level virtualization technology. Practically speaking, containers offer isolated system-level fine-tuning, much like VMs; however, as containers interface to their hosts' operating system kernel, the host and container operating systems must be compatible to run without an intermediary virtual machine.
+
+Containerization is ubiquitous in industry, with nearly 74\% of professional respondents in the 2025 Stack Overflow developer survey utilizing the technology as part of their work in the past year \citep{stackoverflow_technology_2025}, and Docker, the most ubiquitous container runtime, reported over 7 million active accounts on their associated image repository platform in 2021 \citep{berkholz_docker_2021}. Owing to its popularity, container engines are available for most infrastructure types and operating systems, and public container image repositories offer a wide range of expert-curated ready-to-use software stacks. % As highlight in the remainder of this paper, utilizing containers provides many benefits for research computing environment setup and management. 
+
+Despite container technology's popularity and benefits, using it in research computing contexts remains challenging \citep{moreau2023containers}. Containers require a steep learning curve due to using a command-line interface, which poses a significant barrier to entry for many domain scientists. Because of this, using containers directly in everyday work is cumbersome. Fortunately, a recent container management framework, called the development container specification, simplifies daily container management and operation while easily integrating containers into everyday workflow.
+
+%Beyond just reproducibility, containers can address many pain points scientists face, as we highlight throughout the rest of this paper.
+
+%Furthermore, containers make leveraging various computing resources easier because they offer a standardized, lightweight way to package and run applications, allowing developers to seamlessly move workloads between local environments, different cloud providers, or hybrid setups. 
+
+In this paper, we highlight \textit{development containers} \citep{Microsoft2024}. Often known as dev containers, development containers are presented as a reproducible computational research tool to facilitate the everyday use of containers. The dev container specification provides a configuration schema for supporting integrated development environments (IDE) to interact with containers. Dev container configuration files specify how to build, run, and connect to containers. Once written, a dev container-compatible IDE simplifies the interactions with the container to a few simple GUI-based operations.
+
+The intended readers of this work are domain scientists with little to no prior experience using containers. Technical discussions will focus on fundamental concepts, emphasizing the broad perspective and practical benefits of research reproducibility and usability through dev containers. 
+
+% This is in contrast to the notion of \textit{replicability}, which refers to using new data to determine if an existing study is consistent. 
+
+
+% while drastically lowering the technical barrier to using containers. We describe what devcontainers are and how they can incorporate reproducibility practices into everyday research computing workflows. We outline the creation of R and Python research environments in a reproducible manner. We also discuss specialized use cases such as accessing graphics processing units (GPU) and porting the container to high-performance computing (HPC) environments.
+
+\section{Background and Related Work}\label{sec:background}
+
+\citet{national_academies_of_sciences_engineering_and_medicine_reproducibility_2019} defines \textit{computational reproducibility} as ``obtaining consistent computational results using the same input data, computational steps, methods, code, and conditions of analysis." The scope of reproducibility we consider is regarding installable software components to the extent containers can support \citep{McCarthy2019} and not how hardware-related components might impact reproducibility \citep{crane_questionable_2018}. As such, containers bundle operating system libraries and tools; however, they rely on the host operating system kernel to access host-dependent computational hardware such as CPU/GPU, memory, drivers, and schedulers, all of which can have an impact on speed and numerical consistency. An intermediate virtual machine can bridge the compatibility requirement if a container's operating system is incompatible with the host's. Container software packages such as Docker Desktop for Windows, macOS, and Linux install a virtual machine containing a Docker container engine (system requirements for major operating systems are outlined in our supplementary material).
+%Appendix~\ref{sec:system-requirements}
+Note that the Docker engine can run natively without a virtual machine on Linux. 
+
+%and (virtual) infrastructure, which are critical for containers to operate as intended. We elaborate on the necessary conditions for container-based reproducibility later in Section \ref{sec:limitations}. In the following sections, we assume the conditions are met.
+
+Containers are well suited for delivering software environments that do not depend on specific kernel versions or hardware features. They are particularly well-suited for computational research focused on data analysis rather than hardware performance metrics (such as algorithm running time). For an in-depth discussion of containers in the context of computational research, we refer readers to a comprehensive overview by \citet{moreau2023containers}. Projects in statistics, machine learning, and other data-driven domain science research focusing on building models and analyzing results are good candidates for containerization.
+
+Another factor to consider before switching to a containerized workflow is the availability of research software of interest for the Linux operating system. Because many data-driven research software are available in \proglang{Python}, \proglang{R}, \proglang{MATLAB}, or other open-source code packages, Linux is perhaps the most compatible among all the operating systems. Most mainstream software publishers and technology companies, such as Jupyter Project, Posit, Mathworks, Nvidia, Hugging Face, TensorFlow, PyTorch, and Intel, release container images of their software products based on Linux, often for multiple system architectures. Published container images are used as base images that can then be extended by customizing a \texttt{Dockerfile}. For a deeper dive into writing reproducible high-quality \texttt{Dockerfile}s, see \citet{nust_ten_2020}. Nevertheless, if a research software of interest is only supported to run natively in Windows or MacOS, more investigation is needed to determine whether containerization would be a suitable virtualization tool.
+
+In recent years, a wide range of scientific disciplines, including neuroscience \citep{nichols2017,Tourbier2022}, genomics \citep{DiTommaso2015,Schulz2016,OConnor2017}, and physics \citep{Meng2015,Liu2018}, have been exploring containerization \citep{qasha2016framework,cito2016using,clyburne2019computational,navarro2020reproducible} 
+for its collaboration, compatibility, scalability, and manageability benefits. Furthermore, containerized software environments can access graphics processing units (GPUs) and are portable to distributed-memory high-performance computing (HPC) environments via Apptainer, a Docker-compatible container engine favored for HPCs. A more significant treatment of the current state of containers in HPC environments is found in \citet{canon_case_2019}.
+
+The remainder of this paper is structured as follows. Section~\ref{sec:devcontainer-overview} provides an overview of dev containers, illustrated with simple examples. Section~\ref{sec:research-computing-devcontainers} presents realistic, in-depth use cases of dev containers and discusses practical considerations for running them across different hardware environments. Section~\ref{sec:distributing-research} outlines key factors for authors to consider when building and distributing containers with their research. Finally, Section~\ref{sec:reproducing-research} describes the steps that research consumers follow to reproduce a computational research environment.
+
+\section{Overview of Development Containers}\label{sec:devcontainer-overview}
+
+The dev container specification \citep{Microsoft2024} provides a standard to build, run, configure, and attach to containers for development in supporting tools such as Visual Studio Code (VS Code), Codespaces, PyCharm, and others. These integrated development environments (IDEs) implement the dev container standard specification for various operating systems. Figure~\ref{fig:devcontainer-diagram} illustrates how the dev container framework operates when using VS Code. It is important to note that a Linux host can be a local virtual machine on a laptop (e.g., via Docker Desktop), a remote bare metal server running Linux, or a remote virtual machine running Linux on a cloud platform.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{./imgs/containerization.pdf}
+    \caption{Diagram illustrating how VS Code deploys dev containers. Windows and MacOS require a Linux host, either locally or remotely, to run containers. Locally installed VS Code IDE installs a VS Code server on the Linux host to interact with the system and manage containers.}
+    \label{fig:devcontainer-diagram}
+\end{figure}
+
+Central to a dev container configuration is the \texttt{devcontainer.json} file, which provides the necessary information to create, configure, and attach to a containerized environment. Example properties include container image definition (pre-existing or a \texttt{Dockerfile} path to create a custom image), container build options, environment variables, runtime settings such as persistent storage location and mount paths inside a container, etc. For the full specification, see the development container specification homepage \citep{Microsoft2024}.
+
+By storing dev container settings and container definition in plain text files as code, maintaining a reproducible computational environment can be integrated with our everyday workflow instead of being an afterthought for the end of a research project lifecycle. Furthermore, the container file (\texttt{Dockerfile}) can automate most user software installation and configuration steps, thus efficiently setting up computational environments. The configuration files are self-documenting and alleviate the need for highly detailed yet error-prone setup instructions. Being plain text files, \texttt{devcontainer.json} and \texttt{Dockerfile} can be readily version-controlled and become part of a research compendium. The result is a more robust computational and data science research environment that facilitates reproducibility.
+
+Using VS Code and the dev container workflow, researchers can deploy and take down their workflow easily on remote servers as long as the container runtime (e.g., Docker) is installed on the server in question. This is particularly useful for researchers who work on multiple systems, use cloud resources, share their research with collaborators, or publish their research on the web. This work uses VS Code to test examples since it is free to use, mostly open-source, and widely adopted.
+
+\begin{table}[b]
+\centering
+\small
+\begin{tabular}{lllll} %{| l | l | l | l | l |}
+\hline
+Container URL & \verb+REGISTRY+ & \verb+NAMESPACE+ & \verb+IMAGE_NAME+ & \verb+TAG+ \\ 
+\hline
+\verb+docker.io/ubuntu:24.04+ & \verb+docker.io+ & \verb+library+ & \verb+ubuntu+ & \verb+24.04+ \\ 
+\verb+quay.io/jupyter/r-notebook:r-4.4.2+ & \verb+quay.io+ & \verb+jupyter+ & \verb+r-notebook+ & \verb+r-4.4.2+ \\
+\verb+nvcr.io/nvidia/pytorch:25.08-py3+ & \verb+nvcr.io+ & \verb+nvidia+ & \verb+pytorch+ & \verb+25.08-py3+ \\
+\hline
+\end{tabular}
+\caption{Examples of container image URL components.}
+\label{table:container-image-urls}
+\end{table}
+
+Graphical user interface (GUI) for dev containers reduces containers' steep learning curve of command-line interface \citep{moreau2023containers}. For daily use, only a handful of GUI operations are sufficient for daily use along with \texttt{Dockerfile} and \texttt{devcontainer.json} that provide container definition and management settings. Frequently used functionalities such as graphics rendering (e.g., for visualization) and port forwarding (e.g., for JupyterLab or RStudio) can be pre-specified without the need to remember complex command line options.
+
+%Linux hosts can be remote virtual machines with docker installed. VS Code builds and starts containers by executing commands on the linux host. Then, the IDE connects to container once running, and runs commands to connection to start containers remotely based on files there.
+
+% Despite the numerous benefits containers offer for research computing, using containers in practice can be challenging.
+
+
+In the remainder of this section, two simple dev container setups are presented: one based on Ubuntu to illustrate the main GUI features and another based on a pre-configured Jupyter Docker image showcasing a more typical workflow. Since containers are processor-dependent, we consider only the \verb+x86_64+ architecture (also called \texttt{amd64} interchangeably), as it is considered the most ubiquitous architecture in cloud computing. Furthermore, we assume that the user will create a custom \texttt{Dockerfile} to specify the container contents based on a Linux operating system. The examples presented in this paper can be found and tested via our GitHub repository.
+
+% \subsection{Example Devcontainer Configurations}\label{subsec1}
+
+\subsection{Minimal Example: Ubuntu 24.04}\label{subsec:ubuntu-example}
+
+
+In this example, an Ubuntu 24.04 container is used to illustrate the core structure of the dev container configuration. Below, a minimal dev container is specified with just one text file, \texttt{devcontainer.json}, indicating a container image. The image is identified by its \emph{tag} (\texttt{24.04}), which is a human-readable label, and optionally by its \emph{digest}, which is a unique fingerprint of one exact image. The listing below
+ includes both.
+
+% \begin{listing}[h]
+% \begin{Code}
+\inputminted[breaklines,breakanywhere]{json}{./examples/.devcontainer/1-minimal/devcontainer.json}
+% \end{Code}
+% \caption{Minimal \texttt{devcontainer.json} using Ubuntu 24.04 image.}
+% \label{lst:bare-ubuntu}
+% \end{listing}
+
+While standard container image URL format is \lstinline{registry/namespace/image_name:tag}, the \code{namespace} component is optional for Docker official images. An equivalent verbose URL would be \code{docker.io/library/ubuntu:24.04}: i.e., container repository is \code{docker.io}, namespace is \code{library}, image name is \code{ubuntu}, and tag is \code{24.04}. Table~\ref{table:container-image-urls} gives additional examples of container image URLs. A tag is a human-readable label, and publishers may move it to a newer image. Appending a digest, \lstinline{image_name:tag@sha256:<digest>}, identifies one exact image by a unique fingerprint. The digest is optional; a tag alone is enough to start a container. A configuration that records the digest keeps starting the image that was tested even if the tag is later reassigned. The examples we distribute therefore record the digest, so readers start exactly the image that was tested. The digest can be read from the container registry's web page with the digest listed next to each tag (Figure~\ref{fig:multiarch-datascience-notebook}).
+
+%We will be using Docker Hub, a container registry of prebuilt container images including operating systems, databases, web servers, programming languages, and more.
+
+\begin{figure}[b!]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/remote-explorer-devcontainer.png}
+        \caption{Remote Explorer: Dev container with green mark indicates it is currently attached.}
+        \label{fig:remote-explorer-devcontainer}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/remote-explorer-devcontainer-info.png}
+        \caption{Remote Explorer displaying information about attached dev container.}
+        \label{fig:remote-explorer-devcontainer-info}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/container-images.png}
+        \caption{Container Tools extension listing container images on the host and connected registry.}
+        \label{fig:container-tools-images}
+    \end{subfigure}
+    \caption{VS Code's Remote Explorer and Docker extensions provide GUI-based interactions with containers, dev containers, and container images.}
+    \label{fig:devcontainer-management-extensions}
+\end{figure}
+
+In VS Code, users can open a project directory (start typing into the command palette, \textit{File: Open Folder...}) containing \texttt{devcontainer.json} inside another directory named .devcontainer (see Figure~\ref{fig:devcontainer-diagram}), then start a dev container with the \textit{Dev Containers: Reopen in Container} command. VS Code's dev container feature will pull the container image if it does not exist on the host, start a container instance from the downloaded image, perform VS Code-related installations, and attach the VS Code session to the running container. Figure~\ref{fig:devcontainer-management-extensions} shows VS Code extensions that provide GUI to manage containers, dev containers, and container images: stop and remove running dev containers, display dev container information such as where files are mounted, and list existing container images on the system.
+
+With this simple setup, the user can work in a container instance identical to the Ubuntu 24.04 image released on Docker Hub. The container's isolated environment is recreated from an image on instance creation and destroyed with the container unless modifications are saved to persistent host storage. The following section example highlights mounting persistent storage and other pertinent features.
+
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\textwidth]{./imgs/vscode_extensions.png}
+% \caption{Left: Docker extension for managing containers and downloaded images. Center: Remote Explorer for managing server connections. Right: Source Control extension for managing Git repositories.}
+% \label{fig-vscode-extensions}
+% \end{figure}
+
+
+\subsection[Customized Container Example: MATLAB R2024b]{Customized Container Example: \proglang{MATLAB} R2024b}
+\label{subsec:matlab-example}
+
+Users can create custom container images by building on existing ones (e.g., Table~\ref{table:container-image-urls}) with additional packages and settings. Below, we show how to set up a dev container using a custom container image by extending the Mathworks' \proglang{MATLAB} container image. The example in this section is adapted from the reference implementation from Mathworks \citep{MathworksInc2025}.
+
+A \texttt{Dockerfile} defines a container image. The \verb+Dockerfile+ below installs additional system software on top of the base container image specified by \lstinline{FROM docker.io/mathworks/matlab:r2024b} directive:
+% \begin{listing}[h]
+\inputminted[breaklines,breakanywhere]{docker}{./examples/.devcontainer/2-matlab/Dockerfile}
+% \end{listing}
+The \verb|RUN| commands execute from within the \verb|FROM| container image (e.g., installing \texttt{git} and \texttt{matlab-proxy}), each command creating a new layer that sequentially adds to the final image. For a full reference on \verb+Dockerfile+ instructions, refer to the Docker documentation \citep{Docker2024}. By relying on the container image from publishers, users can focus on customizing their software stack rather than learning to install \proglang{MATLAB}, which is often challenging due to its strict licensing and activation requirements.
+
+In tandem, the \lstinline{devcontainer.json} file tells VS Code how to create a dev container environment. Below, VS Code is being instructed to build a container image from the \lstinline{Dockerfile} above.
+\inputminted{json}{./examples/.devcontainer/2-matlab/devcontainer.json}
+Furthermore, \lstinline{devcontainer.json} defines runtime settings for the container to be built: 
+\lstinline{runArgs} passes Docker run arguments, \lstinline{forwardPorts} declares which container ports VS Code should forward to the host, \lstinline{portsAttributes} configures labels for those ports, and \lstinline{postStartCommand} specifies the command to execute once the container starts. Other properties, such as \lstinline{customizations} for VS Code extensions and \lstinline{hostRequirements} for minimum resources, are documented in the specification~\citep{Microsoft2024}.
+
+To deploy the dev container environment, users would execute \textit{Dev Containers: Rebuild Container} or \textit{Dev Containers: Rebuild Container Without Cache} command to rebuild, deploy, and connect VS Code to the customized container image according to the configuration in \verb+devcontainer.json+. In contrast, a traditional approach describing such a complex computational environment would require detailed setup instructions that are time-consuming to write and yet error-prone to replicate.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imgs/matlab-lm.png}
+    \caption{\proglang{MATLAB} web interface running inside a dev container is available on port, 8888. Port forwarding is configured in the \texttt{devcontainer.json} file while the container image is built from the \texttt{Dockerfile}.}
+    \label{fig:matlab-lm}
+\end{figure}
+
+Notably, VS Code is able to forward Linux container host's network ports to users' local machine securely. Browser-based front-ends are popular means to provide a portable user interface and have been adopted by mainstream data science software such as JupyterLab, RStudio, Julia, and others. Figure \ref{fig:matlab-lm} shows web-based \proglang{MATLAB} desktop application inside the container that is available in a locally installed web browser by opening URL \verb+http://localhost:8888+. If another process is using port 8888, VS Code will automatically choose an alternate port number. The user can then activate a \proglang{MATLAB} session using the Online License Manager or other means provided. The complex setup and deployment of the \proglang{MATLAB} container are made simple by the publisher-provided dev container code.
+
+As this example shows, the main advantage of dev containers is how \textit{using containers} is simplified and documented. Although the complexities of \textit{creating container images} remain the same, many container images from reputable software publishers alleviate the challenge by providing solid foundations, facilitating user customization. Furthermore, software publishers such as \proglang{MATLAB}, and Microsoft offer example codes for best practices, recognizing the benefits of dev containers. The VS Code graphical user interface enhances the usability of everyday operations, and the IDE also provides facilities for writing/executing code (e.g., syntax highlighting, Git interface, etc.) that improve the development experience. In contrast, the command line-based container usage does not immediately offer such IDE features. 
+
+The following sections illustrate how the portability of containers and dev containers can be used throughout the research lifecycle, from development on a laptop to workstations with GPUs to large-scale runs on supercomputing environments. Furthermore, considerations for distributing research products that enhance and ensure reproducibility are discussed. 
+
+%\renewcommand\thelisting{\arabic{listing}}
+%\setcounter{listing}{2}
+
+%\renewcommand\thelisting{\arabic{listing}}
+%\setcounter{listing}{2}
+
+%\renewcommand\thelisting{\arabic{listing}}
+%\setcounter{listing}{2}
+
+% As shown in lines 3 of Listing~\ref{lst:ubuntu-devcontainer}, environment variables (e.g., \texttt{TMPDIR} for the \texttt{g++} compiler) can be configured through the devcontainer framework. \texttt{Dockerfile} and \texttt{devcontainer.json} are then placed in a directory named \texttt{.devcontainer} in the research project directory. Users can follow the same steps as in the minimal example to start a development container with the custom image.
+
+% As shown in the \texttt{Dockerfile} above, custom container images can be extended from existing images. The first line of the \texttt{Dockerfile} defines an image to extend with user modifications in the rest of the file. For instance, the \texttt{FROM docker.io/ubuntu:24.04} line in Listing~\ref{lst:ubuntu-docker} specifies a base container image from a Docker Hub repository at \url{https://hub.docker.com/_/ubuntu}. 
+
+% Although basic, the Ubuntu devcontainer example in this section shows how simple yet powerful the devcontainer framework can be in creating a research workflow. A container image can be specified with a custom \texttt{Dockerfile} to include any software needed for the research project, and the devcontainer framework can build the custom image as well as use any container build and run options. The user can then start a devcontainer with a single command in VS Code, which will provide a reproducible research environment for the project.
+
+\section{Development Containers from Laptop to HPC}
+\label{sec:research-computing-devcontainers}
+
+In this section, we discuss how dev containers can be used in various computing environments, from laptops to high-performance computing (HPC) systems. Containers have become available for a range of infrastructures, from bare metal to virtual and from single-node to massively parallel. Portability of containers enables using the same computational environment in many infrastructure options, and we will make our setting concrete, with a sequence of in-depth examples. 
+
+The examples will focus on \proglang{Python} and \proglang{R} languages, two of the most widely used in data-driven computational research. As the base image, we will leverage a popular container image repository, Jupyter Docker Stacks, which provides a large hierarchy of computational environments centered around JupyterLab (Section \ref{subsec:jupyter-docker-stacks}). A Jupyter-based interactive development environment for \proglang{Python} and \proglang{R} development will be described in Section \ref{subsec:jupyter-devcontainers}. Running on a remote server is described in Section \ref{subsec:local-vs-remote}. Accounting for system architecture differences and GPUs is discussed in Section \ref{subsec:dealing-with-cpus-gpus}. 
+
+Note that the principles discussed here can be applied to other programming languages or software stacks that can be containerized.
+
+\subsection{Jupyter Docker Stacks Hierarchy}\label{subsec:jupyter-docker-stacks}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.7\textwidth]{./imgs/inherit.pdf}
+    \caption{Diagram illustrating build dependency relationships between Jupyter Project-maintained container images. Image source: Jupyter Docker Stacks documentation, \citep{Jupyter2024}.}
+    \label{fig:jupyter-docker-stacks-hierarchy}
+\end{figure}
+
+Jupyter Docker Stacks \citep{Jupyter2024} is a notable set of ready-to-use container images maintained by the Jupyter Project. Known for its Jupyter Notebook and JupyterLab software, the Jupyter Project provides a set of container images that are preconfigured with popular data science software stacks. These images are compatible with and commonly used to provide user environments in JupyterHub, a multi-user server for Jupyter Notebooks and JupyterLab.
+
+Container images in Jupyter Docker Stacks (Figure~\ref{fig:jupyter-docker-stacks-hierarchy}) are software stacks that build on parent container images in the hierarchy. Each node in the hierarchy targets various usage situations such as programming languages (e.g., \proglang{Python}, \proglang{R}, and \proglang{Julia}), software packages (e.g., \pkg{TensorFlow}, \pkg{PyTorch}, \pkg{PySpark}, and \pkg{TeX Live}), GPU support, and CPU architecture (\verb+x86_64+ and \verb+aarch64+ for Intel/AMD and Apple systems, respectively). The \texttt{Dockerfile}s of all container images are available on the Jupyter Docker Stacks project's GitHub repository.
+
+% to include additional software to fit their needs via a custom \texttt{Dockerfile} as seen in Listings~\ref{lst-jupyter-devcontainer} and \ref{lst-jupyter-docker}.
+
+% In this example, we discuss the configuration and installation of a JupyterLab and RStudio-enabled devcontainer.
+
+\subsection[Development Container for Python and R]{Development Container for \proglang{Python} and \proglang{R}}\label{subsec:jupyter-devcontainers}
+
+%Python and R are the two most widely used programming languages in data-driven computational research. In this section, we build software stacks using Jupyter container images for Python and R languages. The software stacks will allow using VS Code, RStudio, or JupyterLab for development with GPU support, aided by various VS Code extensions for Python and R programming. 
+
+In this example, we create a dev container with \verb+jupyter/datascience-notebook+ (complete sources can be found under \lstinline{3-jupyter} in our supplementary material)
+%(complete sources can be found in Listings~\ref{lst:jupyter-dockerfile-full} and \ref{lst:jupyter-devcontainer-json-full} in Appendix~\ref{sec:appendix-jupyter}) 
+for \proglang{Python} and \proglang{R} development with JupyterLab, RStudio, and VS Code. The advantage of using Jupyter Docker Stacks is that the Jupyter Project maintainers install the software stacks, and users can customize the existing container images. The \verb+datascience-notebook+ provides JupyterLab environment, \proglang{Python}, \proglang{R}, and \proglang{Julia} environments, on top of which customizations such as RStudio and Quarto can be installed. 
+
+In this example we begin our \texttt{Dockerfile} by specifying the JupyterLab image containing R version 4.3.3:
+\inputminted[breaklines,breakanywhere, firstline=1, lastline=1]{docker}{./examples/.devcontainer/3-jupyter/Dockerfile}
+We can then extend this image by installing RStudio and its dependencies which uses the provided \proglang{R} installation in the Jupyter software stack:
+\inputminted[breaklines,breakanywhere, firstline=13, lastline=18]{docker}{./examples/.devcontainer/3-jupyter/Dockerfile}
+To improve interactive development, dev containers can be further configured to include VS Code-specific settings, extensions, and features in \texttt{devcontainer.json}:
+\inputminted[breaklines, firstline=12, lastline=25]{json}{./examples/.devcontainer/3-jupyter/devcontainer.json}
+Here we see how settings such as the default \proglang{Python} interpreter and the \proglang{R} terminal can be configured, and VS Code extensions can be automatically installed after the dev container is instantiated. 
+
+\begin{figure}[b!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{./imgs/jupyterlab-rstudio.png}
+    \caption{JupyterLab and RStudio interfaces from the dev container setup given in Section \ref{subsec:jupyter-devcontainers}.}
+    \label{fig:jupyter-lab-rstudio}
+\end{figure}
+
+To develop code and perform computations within the dev container, users have several options. Common choices for authoring computational notebooks include Jupyter notebooks, Quarto documents, and R Markdown files. These formats are fully supported in VS Code, where appropriate extensions allow editing, execution, and rendering directly inside the editor. If browser-based editors such as JupyterLab and RStudio are preferred, they can be accessed through VS Code. As with the \proglang{MATLAB} example (Section \ref{subsec:matlab-example}), access to JupyterLab is made available within the VS Code interface under the \textit{Ports} tab. Subsequently, RStudio is accessed via a launcher button found within JupyterLab (Figure~\ref{fig:jupyter-lab-rstudio}).
+
+% \begin{listing}[b]
+% \inputminted[breaklines, firstline=1, lastline=1]{docker}{./examples/.devcontainer/3-jupyter/Dockerfile}
+% \texttt{... ommitted ...}\\
+%\inputminted[breaklines, firstline=4, lastline=9]{docker}{./examples/.devcontainer/3-jupyter/Dockerfile}
+%\texttt{... ommitted ...}
+% \inputminted[breaklines, firstline=14, lastline=17]{docker}{./examples/.devcontainer/3-jupyter/Dockerfile}
+% \texttt{... ommitted ...}
+% \caption{Partial \texttt{Dockerfile} showing key RStudio installation steps. Full source is in Listing~\ref{lst:jupyter-dockerfile-full}.}
+% \label{lst:jupyter-dockerfile-partial}
+% \end{listing}
+% \begin{listing}[b]
+% \texttt{... ommitted ...}
+% \inputminted[breaklines, firstline=13, lastline=17]{json}{./examples/.devcontainer/3-jupyter/devcontainer.json}
+% \hspace{4.3em}\texttt{... ommitted ...}
+% \inputminted[breaklines, firstline=20, lastline=26]{json}{./examples/.devcontainer/3-jupyter/devcontainer.json}
+% \texttt{... ommitted ...}
+% \caption{Partial \texttt{devcontainer.json} showing VS Code customizations. Full source is in Listing~\ref{lst:jupyter-devcontainer-json-full}.}
+% \label{lst:jupyter-devcontainer-json-partial}
+% \end{listing}
+
+\subsection{Running Dev Containers Locally vs. Remotely}\label{subsec:local-vs-remote}
+
+Computationally intensive research often benefits from multicore processors and a large memory pool. As a research project scales up, it is natural to move from local development on a laptop or desktop to more powerful remote servers or cloud-based VM instances. As Figure \ref{fig:devcontainer-diagram} suggests, remotely running a dev container is conceptually identical aside from the connection between VS Code and the container. 
+
+Compatible connection protocols for remote dev containers are Secure Shell (SSH) and VS Code's Remote Tunnel. Remote Tunnel can be enabled by starting a VS Code server process on a remote machine in the command line. Once a network connection is established through VS Code on the user's machine and the remote system running Docker Engine, a dev container can be used transparently. The main difference is that local containers run on the user's machine, while remote containers run on a remote host. The dev container framework allows users to work with remote containers as if they were running locally.
+
+
+A variety of cloud computing platforms such as Amazon Web Services or Microsoft Azure can serve as dev container remote hosts; however, the most cost effective tools for researchers are programs such as National Science Foundation's Advanced Cyberinfrastructure Coordination Ecosystem: Services \& Support (NSF ACCESS) program \citep{ACCESS2023}. NSF ACCESS provide cloud computing credits free of charge on platforms such as Indiana University's Jetstream2 \citep{Jetstream22021}. These facilities offer browser-based interfaces for creating VM instances and have simple management of computing credits. They also come with pre-configured VMs that contain Docker, alleviating the need for manual installation.
+
+A notable remote dev container platform is GitHub Codespaces. Codespaces allows a repository to be opened and edited through a browser-based VS Code IDE on GitHub-backed cloud servers. GitHub servers take on the role of the remote host in this case, and the network connection and remote system setup steps become unnecessary. As a result, merely selecting computational resources (CPU and memory) is sufficient to start a dev container browser-based VS Code with a few clicks, or installing the GitHub Codespaces extension takes care of the network connection to GitHub if using the VS Code on the desktop. More on Codespaces is to follow in Section~\ref{sec:reproducing-research}.
+
+In general, projects using dev containers are easily portable because they require only the project files, the \texttt{.devcontainer} folder containing the \texttt{devcontainer.json} and \texttt{Dockerfile} files, and a Docker Engine to build the images, assuming the images are compatible with the physical or virtual hardware on the remote host. These hardware differences may require modification of dev container configuration files, which is the topic of the next section.
+
+\subsection{Accounting for Hardware Differences: CPUs and GPUs}
+\label{subsec:dealing-with-cpus-gpus}
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[t]{0.34\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/ubuntu-multiarch.png}
+        \caption{Multi-arch Ubuntu image tag.}
+        \label{fig:multiarch-ubuntu}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.65\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/jupyter-multiarch.png}
+        \caption{Multi-arch Jupyter data science notebook image tag.}
+        \label{fig:multiarch-datascience-notebook}
+    \end{subfigure}
+    \caption{Two container image multi-arch tags listing supported CPU architectures: Ubuntu and Jupyter image tag images show relevant information from Docker Hub and Quay container registries, respectively. The digests are shown as well for the broader tag and specific architecture.}
+    \label{fig:multiarch-image-tags}
+\end{figure}
+
+With software, a common source of incompatibility is differences in CPU architectures. Similarly, containers are architecture-specific. Fortunately, container images can be built for a single or multiple CPU architectures. A multi-architecture container image is a single container image tag that can support various CPU architectures and/or operating systems. Instead of needing separate image builds and tags for different platforms (e.g., \texttt{amd64}, \texttt{arm64}, \texttt{riscv64}), a multi-arch image consolidates these into a single, unified entry in a container registry. When a container runtime, like Docker, pulls a multi-arch image, it automatically detects the host system's architecture and pulls the appropriate image variant from the manifest list associated with that tag (Figure \ref{fig:multiarch-image-tags}). This reduces the need for users to select the correct image based on their hardware manually.
+
+To compute using GPU-enabled frameworks and libraries in containers, the host system must have proper drivers installed. Additional run arguments are passed to the container via the \texttt{devcontainer.json} file:
+\inputminted[breaklines, firstline=4, lastline=4]{json}{./examples/.devcontainer/4-gpu/devcontainer.json}
+With the NVIDIA Container Toolkit installed, these arguments expose the host GPUs to the container and select which devices to use: \texttt{-{}-gpus all} exposes every GPU, whereas \texttt{-{}-gpus '"device=0,1"'} restricts the container to the first two. Note that \texttt{-{}-gpus} is provided by the NVIDIA runtime and has no AMD equivalent; on AMD/ROCm hosts the devices are bind-mounted directly, for example \lstinline{"--device=/dev/kfd", "--device=/dev/dri", "--group-add=video"}, and ROCm-capable images must be used instead.
+
+% \begin{listing}[b]
+% \texttt{... ommitted ...}
+% \inputminted[breaklines, firstline=4, lastline=7]{json}{./examples/.devcontainer/4-gpu/devcontainer.json}
+% \texttt{... ommitted ...}
+% \caption{Run arguments in \texttt{devcontainer.json} for enabling GPU inside a container.}
+% \label{lst-gpu-devcontainer}
+% \end{listing}
+
+Some computational research requires the computational power and resources of distributed memory parallel computing environments such as HPC systems. The usage pattern and requirements of these systems are substantially different from those of single-node machines discussed previously, where individual users likely have full administrative control over them. In the next section, HPC use of containers is discussed.
+
+\subsection{Batch and High-Performance Computing}
+
+The preceding sections primarily considered interactive computing using dev containers. While interactive development and data analysis may constitute the predominant mode of research in certain contexts, subsequent stages or other areas of computational research involve large-scale simulations, long-running jobs, or the analysis of extensive or multiple datasets. Such tasks typically necessitate batch (or unattended) execution of the computational workflows developed interactively.
+
+Large-scale simulations such as climate modeling, molecular dynamics, or astrophysical calculations, are often run in batch mode on HPC systems because they require many hours or even days of tightly-coupled computation across hundreds or thousands of cores. Similarly, analyses involving large or multiple datasets, like genome sequencing or satellite imagery, benefit from batch execution because tasks can be distributed efficiently across a high-throughput cluster. Scripted batch executions are also well-suited for parameterized experiments, where the same model must be run repeatedly under different settings, allowing systematic exploration without manual intervention. 
+
+For batch computing with containers, it is assumed that users already possess prior command-line experience from working with non-containerized batch systems. In batch contexts, container-based execution commands are invoked directly using a pre-existing container image (Section \ref{sec:container-builds} discusses options for building containers). This section assumes the availability of a pre-existing image, which is used for batch execution. 
+
+When \verb|docker| is available, commands can be executed directly inside a container: \texttt{docker run -{}-entrypoint <command> <container-image> <options>}. For example, workflow execution commands can be invoked in batch mode within the container by specifying the desired entrypoint and options. For complete usage details, readers are referred to the official \texttt{docker} documentation. For the container to run unattended in this manner, the command/script either needs all data and files stored in the container or require the means to retrieve necessary data and files from other sources. Considerations for where to place data and files are discussed in Section \ref{sec:distributing-research}.
+
+In HPC environments, many users share resources. To keep systems secure, it's essential to use container technologies that do not require administrative, i.e., root, access. These so-called \textit{rootless} container engines designed for HPC use, such as Apptainer (formerly Singularity), Sarus, Shifter, and Charliecloud, create isolated environments without compromising system integrity. Among these, the open-source Singularity project transitioned to the Linux Foundation in 2021 and was rebranded as Apptainer. Over the years, Apptainer/Singularity has emerged as the most widely adopted across various supercomputing centers, due to its maturity and features for HPC environments. 
+
+Apptainer is flexible in bringing Docker-built containers into HPC environments. Containers may be fetched and executed directly from online repositories or converted from local Docker images, either from the Docker cache or from an image file when Docker is not available on the cluster. Accordingly, researchers may choose to publish containers publicly for Apptainer to retrieve on the HPC system, or alternatively, package them into files for manual upload as needed. On the Texas Advanced Computing Center's Stampede3 SLURM based system, a Docker image is converted to an Apptainer image and executed as follows; the \texttt{docker://} prefix selects the Docker transport:
+\begin{minted}{bash}
+cd $SCRATCH
+module load tacc-apptainer
+apptainer pull pytorch.sif docker://nvcr.io/nvidia/pytorch:25.08-py3
+sbatch slurm-gpu.sh
+\end{minted}
+The SLURM script executes both the CPU and GPU runs with the \texttt{-{}-nv} flag in order to expose the NVIDIA hardware. The complete script and image are provided in our supplementary material.
+% Listing~\ref{lst-apptainer-conversion} in Appendix~\ref{sec:appendix-hpc} illustrates using a GitHub-registered Docker image on Texas Advanced Computing Center's Stampede3 system. 
+Specific examples of Apptainer usage on other HPCs can be found in the literature \citep{Ferlanti2023,Pasupuleti2024,Sun2024}.
+
+A distinguishing feature of HPC workloads is that they are submitted to and managed by shared queues, which launch parallel processes across multiple nodes interconnected by high-speed networks. Consequently, container workflows must interface with schedulers, job scripts, distributed runtimes, and parallel communication protocols. HPCs configured with Apptainer facilitate these requirements for the user. Despite these added complexities, containers provide substantial advantages by standardizing the software stack from development through batch execution, thereby enhancing reproducibility and portability.
+
+\section{Distributing Research Environments}
+\label{sec:distributing-research}
+
+The five pillars of computational reproducibility are described as literate programming, code version control and sharing, compute environment control, persistent data sharing, and documentation \citep{Ziemann2023}. Joint use of GitHub and Zenodo, along with dev containers, addresses three of these pillars: version control and sharing (archiving), environment control, and documentation. GitHub supports collaboration and versioning, while dev container files functionally document the computing environment. Zenodo complements this by archiving exported images and synchronized repository snapshots with persistent DOIs. GitHub and Zenodo can be linked so that versioned releases on GitHub are automatically reflected on Zenodo along with a DOI tag.
+
+In this section, we outline best practices for specifying dev containers to ensure reproducibility and demonstrate how GitHub and Zenodo can be used effectively to distribute and archive containerized environments.
+
+\subsection{Building and Sharing Container Images}
+\label{sec:container-builds}
+
+A container image file can be exported from a dev container host using the command line. First, identify the running container image through the Remote Explorer extension by navigating to Attributes $\rightarrow$ Image (see Figure \ref{fig:remote-explorer-devcontainer-info}). Next, execute \lstinline{docker save -o <output-file>.tar <image-name>:<tag>} on the Linux host to create an archive file, \texttt{<output-file>.tar}. This file can then be transferred to another system (for example, with \texttt{scp}) with compatible hardware and restored with \texttt{docker load -{}-input <output-file>.tar}. The container image file can be uploaded to Zenodo to be archived.
+
+Another way to make a container image publicly accessible is to publish it on a container registry. In VS Code, images can be pushed directly to a configured registry (Figure \ref{fig:container-tools-images}). By right-clicking on an existing image, the context menu provides an option to push it to the desired repository location. For example, if the image is uploaded to the GitHub Container Registry (GHCR) under a repository, it can be retrieved using the reference \lstinline{ghcr.io/<github-username>/<repository>/<image-name>:<tag>}. On a compatible system, this image can be retrieved by calling \texttt{docker pull ...} command.
+
+In both scenarios above, the container image is now available locally on the user's machine. The available container image can be used directly or repurposed as a dev container, similar to the example shown in Section~\ref{subsec:ubuntu-example}. Although sharing a container image is a simple option, either as a file or through a registry, it does not document the installed software versions.
+
+Although a \texttt{Dockerfile} is helpful as an extensible documentation, writing a \textit{reproducible} one is inherently challenging. Container images are built when the \texttt{Dockerfile} is processed by the \verb|docker build| command, executed either from the command line or indirectly through the dev container features in VS Code. The reproducibility of the built image therefore depends on external sources referenced in the \texttt{Dockerfile}, such as the base image tag, digest, and other software repositories. Here are some considerations for writing more reproducible \texttt{Dockerfile}s.
+
+To specify a base container image, we use an image tag to reference a particular image variant. However as mentioned in Section \ref{subsec:ubuntu-example}, tags do not provide a unique identifier, as the same tag may be reassigned to different image versions over time. A container image is uniquely identifiable only by its manifest digest hash. Figure \ref{fig:multiarch-datascience-notebook} presents partial SHA256 digests corresponding to the multi-architecture image as well as the individual single-architecture images. The complete SHA256 digest unambiguously references an image, for example:
+\begin{minted}[breaklines,breakanywhere]{text}
+quay.io/jupyter/datascience-notebook@sha256:4b93f99fc05b7a4d2318bc1a25ca36083132bb9dfdf280c2e7edd7f6a3075a11
+\end{minted}
+
+Registries display the digest next to each tag on the image's web page, where it can be copied directly. Alternatively, \lstinline{docker images --digests} prints the digest for every image already pulled, and \lstinline{docker inspect <image-name>:<tag>} reports it in the \texttt{RepoDigests} field. For a multi-architecture image, copy the digest shown for the tag itself rather than for an individual architecture, so that the correct variant is still selected for the host automatically. The \texttt{Dockerfile}s and \texttt{devcontainer.json} files in our supplement pin every base image this way, and the GitHub Actions workflows use versioned action tags.
+
+Once a base image has been selected, specifying software versions properly is another critical process for accurate reproducibility of container builds. Language-level package managers support exact versions directly. For \proglang{Python} (e.g., \pkg{pip}, \pkg{conda}, \pkg{mamba}):
+\begin{minted}{dockerfile}
+RUN pip install jax==0.4.33 jaxlib==0.4.33
+RUN mamba install -y -c conda-forge --freeze-installed numpy=1.26.4
+\end{minted}
+and for \proglang{R} (e.g., \pkg{install.packages}, \pkg{remotes}, \pkg{devtools}): 
+\begin{minted}[breaklines]{dockerfile}
+RUN R -q -e 'remotes::install_version("markdown", version="1.12")'
+RUN R -q -e 'remotes::install_github("ManuelHentschel/vscDebugger", ref="v0.5.2")'
+\end{minted}
+Unlike \proglang{Python} package managers, which natively support versioning, specifying exact versions of \proglang{R} packages typically requires the \pkg{remotes} package~\citep{remotes_2024} instead of the traditional \pkg{install.packages} function.
+
+Operating system packages behave differently. Distributions retire old package versions as updates are released, so a pinned \texttt{apt-get} version eventually stops resolving, and the build fails even though nothing in the \texttt{Dockerfile} changed. We therefore do not pin system packages in our examples; the base image digest already fixes everything the image ships with, and only packages added in later layers depend on the build date. Projects that require the operating system layer to be reproducible as well can point \texttt{apt} at a dated package snapshot, so that the package index itself is frozen alongside the versions, or adopt a package manager such as \textit{Nix} \citep{dolstra_integrating_2003,dolstra_nixos_2008}, which addresses this problem at its root by treating the entire software stack, system libraries included, as a pinned and content-addressed specification.
+
+% \begin{listing}[t]
+% \begin{minted}{dockerfile}
+% # Specific Ubuntu package version
+% RUN apt-get install git=1:2.43.0-1ubuntu7.3
+% # Specific PyPI package version
+% RUN pip install jax==0.4.33 jaxlib==0.4.33
+% # Specific Anaconda package version
+% RUN mamba install -y -c conda-forge --freeze-installed numpy=1.26.4
+% # Specific CRAN package version
+% RUN R -q -e 'remotes::install_version("markdown", version="1.12")'
+% # Specific GitHub repository version
+% RUN R -q -e 'remotes::install_github("ManuelHentschel/vscDebugger", ref="v0.5.2")'
+% \end{minted}
+% \caption{Installing specific software versions in \texttt{Dockerfile}.}
+% \label{lst-versioning}
+% \end{listing}
+
+% Additionally, Docker allows the use of arguments via the \texttt{ARG} keyword that can be used to easily specify variables such as version numbers within complicated commands, as seen through the RStudio Server installation in Listing~\ref{lst:jupyter-dockerfile-partial}, specifically in lines 15--16. System packages can also be versioned but are at the mercy of the operating system's package retention policy. 
+
+% In order to manage code and its changes over time, version control via \texttt{git} is used and stored remotely on services such as GitHub or GitLab~\citep{blischak2016quick}. The benefits of this are threefold: version control allows for a historical view of research progression, structured collaboration between multiple researchers working on the same codebase, and distribution of code and research environments. Docker and the devcontainer framework address the creation of the computational environment and allow for its ease of use. Specifying the versions of base images, system packages, software tooling, and language packages as part of the \texttt{Dockerfile} is beneficial toward the long-term reproducibility of the project. \citet{nust_ten_2020} contains a detailed discussion on writing such reproducible \texttt{Dockerfile}s.
+
+\subsection{Automating Container Builds and Workflow Testing}
+
+% Batch computing can also ease research practices through continuous integration and continuous delivery (CI/CD). Section \ref{sec:container-builds} further explores the role of workflow automation in enhancing research reproducibility when distributing research output.
+
+Building and testing containers can be automated through Continuous Integration/Continuous Delivery (CI/CD) pipelines, which help minimize human error and generally strengthen reproducibility. Beyond container workflows, automation can also streamline other stages of the research lifecycle, such as building, testing, and publishing software packages; generating websites and documentation (e.g., with Quarto \citep{zotero-item-3658} or similar tools); and even validating research reproducibility through end-to-end testing (e.g., with Snakemake \citep{zotero-item-3655}). CI/CD is prevalent in the software development community generally \citep{Kinsman2021,Nguyen2024} and is also gaining popularity in research software development \citep{Gold2024,Pachev2022,Hester2021,Beaulieu-Jones2017,Krafczyk2019}. 
+
+\begin{sloppypar}
+A natural application of GitHub's CI/CD system, GitHub Actions \citep{GitHub}, is the automated building and publishing of custom container images from dev container configuration files. We illustrate a portion of a workflow that constructs a dev container image based on the Jupyter environment configuration described in Section~\ref{subsec:jupyter-devcontainers}:
+\inputminted[breaklines, firstline=27, lastline=29]{yaml}{./examples/.github/workflows/build-images.yml}
+The Action \texttt{devcontainers/ci}, provided by the Development Container Project \citep{Microsoft2024}, replicates the build process ordinarily carried out within VS Code. If \texttt{devcontainer.json} supplies additional content to the container or sets environmental variables, \texttt{devcontainers/ci} is needed to build the container. However, if the \texttt{Dockerfile} alone specifies the complete research software stack, the \texttt{docker/build-push-action} can be used instead. The example referred to above triggers (e.g., by a new commit to a designated path) the workflow which builds the container and passes a validation command to verify all possible dev container builds. This action is then integrated into an end-to-end action that is triggered on a versioned release. It builds, verifies, and \textit{publishes} the dev containers, compiles this very manuscript with the latest \TeX source, and uploads a semantically versioned release with all artifacts and updated manuscript attached. Automating the container build through CI/CD offers several advantages: end-to-end testing of research workflows \citep{Beaulieu-Jones2017}, reuse as a multi-architecture base image for other containers, and conversion into an Apptainer container, as demonstrated in our supplementary GitHub repository.
+%Listing~\ref{lst-apptainer-conversion} found in Appendix~\ref{sec:appendix-hpc}.
+\end{sloppypar}
+
+
+% Essentially, this creates an end-to-end integration for a research project. We begin with some project and devcontainer files potentially on a local laptop and track the changes via GitHub/GitLab. As the project scales up, we may move to a remote cloud computing instance where we are easily able to rebuild our project container to continue our work. Finally, we end up at a cluster where we can integrate our devcontainer through the automated GitHub Action workflow to pull and convert the Docker image to a compatible Apptainer one.
+
+% \begin{listing}[t]
+% \texttt{... ommitted ...}
+% \inputminted[breaklines, firstline=30, lastline=39]{yaml}{./examples/.github/workflows/example.yml}
+% \texttt{... ommitted ...}
+% \caption{A snippet of a GitHub action workflow that builds, runs a test command, and pushes the container to the GitHub Container Registry.}
+% \label{lst-github-action}
+% \end{listing}
+
+\subsection{Publishing Research Output}
+
+As discussed, container images can be distributed in three complementary ways: exported files (Zenodo), container registries (GitHub Container Registry), and \texttt{Dockerfile}s (GitHub repository). Exported files can reproduce the exact container on compatible hardware but are often large; registries provide convenient on-demand access but require additional setup; and \texttt{Dockerfile}s are lightweight but susceptible to inconsistencies due to outside factors. Among the three options, the registry option is a straightforward and consistent method of distributing the containerized environment. 
+
+Research authors are advised to release their complete codebase on GitHub, including a dev container configuration. When the \texttt{devcontainer.json} file is set to reference a published container image on GHCR (e.g., through the \texttt{image} attribute), development environments can be instantiated in VS Code locally, remotely, or via GitHub Codespaces. By integrating GitHub (for hosting \texttt{Dockerfile}s and distributing images through \texttt{ghcr.io}) with Zenodo (for archiving images and repository snapshots), researchers can disseminate their software and computational environment with both flexibility and minimal effort, while simultaneously supporting accessibility and preservation.
+
+% Suppose a published research article is supplemented by the release of containerized research software and its associated computational environment on GitHub and Zenodo. The research article would cite the DOI tag of the Zenodo page linked to GitHub. GitHub's README.md page is suitable for describing the various options for reproducing the research.
+
+
+
+% Using these platforms aligns with FAIR4RS principles, which extend the well-known FAIR data principles (Findable, Accessible, Interoperable, Reusable) to research software. The goal is to ensure that software used in research can be discovered, accessed, interoperated with, and reused. 
+
+
+\subsection{Reproducing Research Environments}
+\label{sec:reproducing-research}
+
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/codespaces-start.png}
+        \caption{Starting Codespaces from a GitHub repository.}
+        \label{fig:codespaces-start}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imgs/codespaces-configure.png}
+        \caption{Configuring Codespaces.}
+        \label{fig:codespaces-configure}
+    \end{subfigure}
+    \caption{GitHub Codespaces is a browser-based integrated development environment that can run dev containers in the cloud.}
+    \label{fig:codespaces}
+\end{figure}
+
+% \subsection{Distributing Research}
+
+% \begin{listing}[b]
+% \begin{minted}{bash}
+% docker build -t <dockerhub-username>/<image-name>:<tag> .
+% docker push <dockerhub-username>/<image-name>:<tag>
+% \end{minted}
+% \caption{Uploading a built \texttt{Dockerfile} container to Docker Hub.}
+% \label{lst-dockerhub}
+% \end{listing}
+
+A research compendium is often released as a supplement to a journal or conference article. When a Zenodo DOI tag is released along with the research article, the tag will lead readers to the Zenodo page with reference to the appropriate GitHub release version. Then, readers have the option of using the code only, starting a dev container on their own hardware (local or remote VM), or use GitHub Codespaces. 
+
+Starting a dev container follows the steps described earlier in this work. When using GitHub Codespaces (Figure~\ref{fig:codespaces}), users can select the release tag or branch of the codebase, the machine type (CPU count and system memory), the region where the compute resource runs, and the dev container configuration to enable. Provided that sufficient compute resources are available, Codespaces offers a straightforward way to reproduce the computational environment intended by the author.
+
+
+% since the package are designed to work in many different environments. A simple GitHub release would be sufficient for such usage cases.
+
+% Modern research repositories such as \textit{Papers with Code} and \textit{Zenodo} allow bundling of research documents, datasets, code, and container files in one place. In the case of \textit{Zenodo}, this comes with the benefits of generating a Digital Object Identifier (DOI). Lastly, the \textit{Experiment Digital Object}~\cite{orzechowski_reproducibility_2020} can be used to specify significantly complex experimental setups and package them with \textit{Zenodo} for a further layer of reproducibility and portability.
+
+%Container environments themselves can be separated from the research work and reused for other purposes. The container can be packaged, versioned, and included as a pullable image that is part of a container registry such as Docker Hub\footnote{\url{https://hub.docker.com/}}, Quay\footnote{\url{https://quay.io/search}}, GitHub Packages\footnote{\url{https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry}}, or Nvidia NGC\footnote{\url{https://catalog.ngc.nvidia.com/}}. In the case of Docker Hub, pushing a container only requires building it with a version tag and pushing it to a user account on the registry, similar to how code repositories are managed via \texttt{git} and GitHub, as seen in Listing~\ref{lst-dockerhub}.
+
+
+% \textcolor{red}{Include some basic discussion of cleaning up containers, starting/stopping, long-running jobs via tmux for cloud/remote, etc. -- local vs. remote (Docker Desktop vs. CLI)... Considerations to have when using one or the other.}
+
+% Lastly, through VS Code's vast selection of extensions, we can also manage devcontainers via the Docker extension\footnote{\url{https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker}}. This extension provides a visual way of managing, accessing, and running containers aside from the basic functionality included in the baseline devcontainer extension. Through this interface, users can view existing containers for their projects, their images, and running status. Furthermore, additional extensions allow for simple remote server access via SSH and version control via Git/GitHub, as seen in Figure~\tofix{fig-vscode-extensions}
+
+
+
+% \section{Portability}
+% \label{sec:portability}
+
+%\tofix{REPEATED!!! Alongside the benefits of reproducibility, projects using devcontainers are easily portable due to requiring only the project files, the \texttt{.devcontainer} folder containing the \texttt{devcontainer.json} and \texttt{Dockerfile} files, and a Docker Engine to build the images.  Packaging up a project in this manner and uploading it to code repositories such as GitHub or GitLab allows for greater collaboration and flexibility in where development happens. This gives researchers the ability to move their work and keep track of their changes whether it is on their local machine, a remote cloud computing service, or an HPC/supercomputing facility.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+% In containerized environments, the fundamental limitations of computational environments still apply~\cite{crane_questionable_2018}. Other container-specific limitations exist. For example, containers built with older host OS and container runtime may behave differently on a newer host OS \citep{McCarthy2019}. Also, specialized hardware used in HPCs and GPUs can lead to decreased portability of containers and may interact with drivers on the host system~\cite{canon_case_2019}. As an evolving technology, containers have corner cases that might complicate portability and long term reproducibility.
+
+The dev container framework outlined in this paper addresses the pressing need for reproducibility in computationally-enabled research by harnessing containerization technologies in a form that is accessible to a broad range of practitioners. Containers improve software reproducibility, but they do not guarantee identical numerical output, as results can still vary with hardware architecture, floating-point behavior, and nondeterministic libraries. The framework presented here therefore aims to make environments fully reconstructible rather than promising bit-for-bit replication. Conventional approaches to reproducibility often fall short of providing practical, portable environments, especially given the complexities of modern software dependencies and computational infrastructure. Dev containers mitigate these challenges by combining flexibility with ease of use, particularly through their seamless integration with VS Code. Because the proposed containerized workflow is designed for everyday use, reproducible computational science becomes a natural part of the research process rather than a burdensome task relegated to the final stages of a project.
+
+% \newpage
+
+% \begin{appendix}
+% \section{Appendix section}
+% \section{Development Container System Requirements}
+% \label{sec:system-requirements}
+
+% The development container documentation's system requirements section is replicated here for convenience\footnote{\url{https://code.visualstudio.com/docs/devcontainers/containers\#_system-requirements}}.  
+
+% \subsection{Local / Remote Host}
+% You can use Docker with the Dev Containers extension in a few ways, including:
+% \begin{itemize}
+%     \item Docker installed locally.
+%     \item Docker installed on a remote environment.
+%     \item Other Docker compliant CLIs, installed locally or remotely. (While other CLIs may work, they are not officially supported.)
+% \end{itemize}
+
+% Below are some specific ways you can configure Docker on a local or remote host:
+% \begin{itemize}
+%     \item \textbf{Windows:} Docker Desktop 2.0+ on Windows 10 Pro/Enterprise. Windows 10 Home (2004+) requires Docker Desktop 2.3+ and the WSL 2 back-end. (Docker Toolbox is not supported. Windows container images are not supported.)
+%     \item \textbf{macOS:} Docker Desktop 2.0+.
+%     \item \textbf{Linux:} Docker CE/EE 18.06+ and Docker Compose 1.21+. (The Ubuntu snap package is not supported.)
+%     \item \textbf{Remote hosts:} 1 GB RAM is required, but at least 2 GB RAM and a 2-core CPU is recommended.
+% \end{itemize}
+
+% \subsection{Containers}
+% \begin{itemize}
+%     \item x86\_64 / ARMv7l (AArch32) / ARMv8l (AArch64) Debian 9+, Ubuntu 16.04+, CentOS / RHEL 7+
+%     \item x86\_64 Alpine Linux 3.9+
+% \end{itemize}
+% Other \texttt{glibc} based Linux containers may work if they have needed Linux prerequisites.
+
+% \subsection{Installation}
+% To get started, follow these steps:
+
+% \begin{enumerate}
+%     \item Install and configure Docker for your operating system, using one of the paths below or an alternative Docker option, like Docker on a remote host or Docker compliant CLI.
+%     \begin{itemize}
+%         \item \textbf{Windows / macOS}:
+%         \begin{enumerate}
+%             \item Install Docker Desktop for Windows/Mac.
+%             \item If you are using WSL 2 on Windows, to ensure the WSL 2 back-end is enabled: Right-click on the Docker taskbar item and select \emph{Settings}. Check \emph{Use the WSL 2 based engine} and verify your distribution is enabled under \emph{Resources > WSL Integration}.
+%             \item When not using the WSL 2 back-end, right-click on the Docker task bar item, select \emph{Settings} and update \emph{Resources > File Sharing} with any locations your source code is kept. See tips and tricks for troubleshooting.
+%         \end{enumerate}
+%         \item \textbf{Linux}:
+%         \begin{enumerate}
+%             \item Follow the official install instructions for Docker CE/EE for your distribution. If you are using Docker Compose, follow the Docker Compose directions as well.
+%             \item Add your user to the \texttt{docker} group by using a terminal to run: \texttt{sudo usermod -aG docker \$USER}
+%             \item Sign out and back in again so your changes take effect.
+%         \end{enumerate}
+%     \end{itemize}
+%     \item Install Visual Studio Code or Visual Studio Code Insiders.
+%     \item Install the Dev Containers extension. If you plan to work with other remote extensions in VS Code, you may choose to install the Remote Development extension pack.
+% \end{enumerate}
+
+% \newpage
+% \section{Extended examples}
+
+% % \begin{listing}[t]
+% % \inputminted[breaklines]{json}{./examples/.devcontainer/3-jupyter/devcontainer.json}
+% % \caption{Jupyter software stack example: \href{https://github.com/392781/containerized-research-computing/blob/main/.devcontainer/3-rstudio/devcontainer.json}{\texttt{devcontainer.json}}.}
+% % \label{lst-jupyter-devcontainer}
+% % \end{listing}
+% % 
+% % \begin{listing}[t]
+% % \inputminted[breaklines, lastline=9]{dockerfile}{./examples/.devcontainer/3-jupyter/Dockerfile}
+% % \texttt{... ommitted lines ...}
+% % \\
+% % \inputminted[firstline=14, lastline=19]{dockerfile}{./examples/.devcontainer/3-jupyter/Dockerfile}
+% % \texttt{... ommitted lines ...}
+% % \\
+% % \inputminted[breaklines, firstline=24, lastline=28]{dockerfile}{./examples/.devcontainer/3-jupyter/Dockerfile}
+% % \texttt{... ommitted lines ...}
+% % \\
+% % \caption{Jupyter software stack example: \href{https://github.com/392781/containerized-research-computing/blob/main/.devcontainer/3-rstudio/Dockerfile}{\texttt{Dockerfile}}.}
+% % \label{lst-jupyter-docker}
+% % \end{listing}
+
+% \subsection{Jupyter-based container image}\label{sec:appendix-jupyter}
+
+% \begin{mplst}
+% \inputminted[linenos]{docker}{./examples/.devcontainer/3-jupyter/Dockerfile}
+% \caption{\texttt{Dockerfile} for Jupyter-based container image.}
+% \label{lst:jupyter-dockerfile-full}
+% \end{mplst}
+% \newpage
+% \begin{mplst}
+% \inputminted[breaklines,linenos]{json}{./examples/.devcontainer/3-jupyter/devcontainer.json}
+% \caption{\texttt{devcontainer.json} for Jupyter-based container image.}
+% \label{lst:jupyter-devcontainer-json-full}
+% \end{mplst}
+% \newpage
+% \subsection{GPU enabled Jupyter-based container image}\label{sec:appendix-gpu}
+
+% \begin{mplst}
+% \inputminted[linenos]{json}{./examples/.devcontainer/4-gpu/devcontainer.json}
+% \caption{\texttt{devcontainer.json} for Jupyter-based GPU container image. Note that no \texttt{Dockerfile} is required since we are using a pre-specified image. Additional run arguments are passed into the dev container in order to activate the Nvidia runtime and select the desired GPUs.}
+% \label{lst:gpu-devcontainer-json-full}
+% \end{mplst}
+
+
+% % \begin{listing}[H]
+% % \inputminted{docker}{./examples/.devcontainer/4-gpu/Dockerfile}
+% % \caption{\texttt{Dockerfile} for Jupyter-based GPU container image.}
+% % \label{lst:gpu-dockerfile-full}
+% % \end{listing}
+
+% \subsection{HPC Example}
+% \label{sec:appendix-hpc}
+
+% \begin{table}[b]
+% \small
+% \centering
+% \caption{PyTorch Matrix Multiplication Benchmark (v2.8.0a0+34c6371d24.nv25.08)}
+% \label{tab:pytorch-matmul}
+% \begin{tabular}{lclccr}
+% \hline
+% \textbf{System} & \textbf{Device} & \textbf{Device Model} & \textbf{Matrix Size} & \textbf{Time (s)} & \textbf{Performance} \\
+% \hline
+% \multirow{3}{*}{Jetstream2} & \multirow{6}{*}{CPU} & \multirow{3}{*}{AMD Milan 7713} & $2048\times 2048$ & 0.0286 & 601.72 GFLOPS \\
+%                             &   &  & $4096\times 4096$ & 0.1330 & 1.03 TFLOPS   \\
+%                             &   &  & $8192\times 8192$ & 1.0658 & 1.03 TFLOPS   \\
+% \multirow{3}{*}{Stampede3}  &   & \multirow{3}{*}{Intel Xeon Platinum 8468} & $2048\times 2048$ & 0.1181 & 145.47 GFLOPS \\
+%                             &   &  & $4096\times 4096$ & 0.9293 & 147.89 GFLOPS \\
+%                             &   &  & $8192\times 8192$ & 7.5455 & 145.72 GFLOPS \\
+% \hline
+% \multirow{3}{*}{Jetstream2} & \multirow{6}{*}{GPU}  & \multirow{3}{*}{NVIDIA A100X-20C} & $2048\times 2048$ & 0.0004 & 40.92 TFLOPS  \\
+%                             &   &  & $4096\times 4096$ & 0.0026 & 52.82 TFLOPS  \\
+%                             &   &  & $8192\times 8192$ & 0.0192 & 57.15 TFLOPS  \\ 
+% \multirow{3}{*}{Stampede3}  &   & \multirow{3}{*}{NVIDIA H100}    & $2048\times 2048$ & 0.0002 & 101.49 TFLOPS \\
+%                             &   &   & $4096\times 4096$ & 0.0007 & 204.20 TFLOPS \\
+%                             &   &   & $8192\times 8192$ & 0.0050 & 220.89 TFLOPS \\
+% \hline
+% \end{tabular}
+% \end{table}
+
+% The Docker image, \texttt{nvcr.io/nvidia/pytorch:25.08-py3}, was used to test the performance of two systems' scaling test code \verb|pytorch_matmul_scaling_test.py| from \href{https://github.com/TACC/containers_at_tacc}{Texas Advanced Computing Center's (TACC) repository}. One is a virtual machine on Jetstream2 with NVIDIA A100X-20C and the other is NVIDIA H100 on Stampede3 at TACC. The results are found in Table~\ref{tab:pytorch-matmul}.
+
+
+% Below are the set of Linux commands to create an Apptainer image as well as a SLURM script for executing code using that newly created image.
+
+% \begin{mplst}
+% \begin{minted}{dockerfile}
+% > cd $SCRATCH
+% > module load tacc-apptainer 
+% > apptainer pull pytorch.sif nvcr.io/nvidia/pytorch:25.08-py3
+% \end{minted}
+% \caption{Creating an Apptainer image from a Docker image on TACC's Stampede3.}
+% \label{lst-apptainer-conversion}
+% \end{mplst}
+
+% \begin{mplst}
+% \inputminted[breaklines,linenos]{bash}{./examples/slurm-gpu.sh}
+% \caption{Using a Docker image as an Apptainer-compatible container via a typical \href{https://github.com/392781/containerized-research-computing/blob/main/slurm-gpu.sh}{SLURM script}. This script is specific to TACC's Stampede3 system.}
+% \label{lst-apptainer-conversion1}
+% \end{mplst}
+
+% % An additional element of interest is the Message Passing Interface (MPI), which is a common standard used to implement communication between multiple compute nodes or even platforms~\cite{noauthor_singularity_nodate}. With Apptainer, there are effectively two options for handling this: a hybrid and a bind approach. In the case of the \textit{hybrid} approach shown in Listing~\ref{lst-mpi}, MPI is installed in both the host \textit{and} the container. Additionally, it is recommended that the container's MPI version matches the host's for compatibility purposes. If container size is a constraint, it is possible to run MPI via the \textit{bind} approach also shown in Listing~\ref{lst-mpi}. Here, MPI is passed from the host to the container much like the Nvidia drivers in previous examples. 
+
+% % Much like devcontainers, Apptainer also requires passing GPU drivers into the container as indicated via the \texttt{--nv} flag. It should be noted that such scripts are mostly cross-compatible between HPC systems; however, they may require loading specific modules, such as CUDA drivers or web access proxies, as specified in the documentation for the specific HPC facility. 
+
+
+% % \begin{listing}[ht]
+% % \begin{minted}{bash}
+% % # Hybrid approach with MPI installed inside container
+% % mpirun apptainer exec container.sif python -c ...
+% % # Bind approach with MPI not installed inside container
+% % mpirun apptainer exec --bind /mpi/dir/ container.sif python -c ...
+% % \end{minted}
+% % \caption{Two approaches for MPI when using containers.}
+% % \label{lst-mpi}
+% % \end{listing}
+
+% \newpage
+% \subsection{Dev Container Features}
+
+% \begin{mplst}
+% \inputminted[breaklines,linenos]{json}{./examples/.devcontainer/5-gui/devcontainer.json}
+% \caption{GUI in \texttt{devcontainer.json} \cite{kraut_distribution_2024}. Note that no \texttt{Dockerfile} is required since we are using a pre-specified image. These features enable an interactive Ubuntu desktop to be launched thus allowing interaction with the container with no need of the terminal.}
+% \label{lst-gui}
+% \end{mplst}
+
+% \subsection{GitHub Actions}
+
+% %\begin{listing}[t]
+% % \captionof{listing}{A snippet of a GitHub action workflow that builds, runs a test command, and pushes the container to the GitHub Container Registry.}
+
+% \begin{mplst}
+% \inputminted[breaklines,linenos]{yaml}{./examples/.github/workflows/example.yml}
+% \caption{A GitHub action workflow that builds, runs a test command, and pushes the container to the GitHub Container Registry.}
+% \end{mplst}
+% \end{appendix}
+
+% \begin{acknowledgement}[title={Acknowledgments}]
+% The authors thank the editor, associate editor, and referees for their
+% constructive comments which has led to significant improvement of this
+% paper.
+% \end{acknowledgement}
+
+\begin{esm}
+\label{supplement}
+\esmtitle{Supplementary Material}
+\esmdescription{The complete set of dev containers, scripts, CI/CD actions, system requirements, and additional tests can be found on our \href{https://github.com/dddlab/container-computing/}{GitHub repository}.}
+\esmfilename{https://github.com/dddlab/container-computing/}
+\end{esm}
+
+\begin{funding}
+This work used computational facilities purchased with funds from the National Science Foundation (CNS-1725797) and administered by the Center for Scientific Computing (CSC). The CSC is supported by the California NanoSystems Institute and the Materials Research Science and Engineering Center (MRSEC; NSF DMR 2308708) at University of California, Santa Barbara. Additionally, use was made of Jetstream2 at Indiana University and Stampede3 at Texas Advanced Computing Center through allocation MTH230010 from the Advanced Cyberinfrastructure Coordination Ecosystem: Services \& Support (ACCESS) program \citep{ACCESS2023}, which is supported by U.S. National Science Foundation grants \#2138259, \#2138286, \#2138307, \#2137603, and \#2138296.
+\end{funding}
+
+\bibliographystyle{jds}
+\bibliography{biblio}
+
+\end{document}
+
