@@ -5,14 +5,24 @@
 #SBATCH -p h100                              # Queue name
 #SBATCH -N 1                                 # Number of nodes requested
 #SBATCH -n 1                                 # Number of mpi tasks requested
-#SBATCH -t 00:10:00                          # Run time (hh:mm:ss)
+#SBATCH -t 00:15:00                          # Run time (hh:mm:ss)
 
-cd $SCRATCH
+set -eo pipefail
 
+cd "$SCRATCH"
+
+module purge
 module load tacc-apptainer
 
+SIF="${SIF:-pytorch.sif}"
+
+if [[ ! -f "$SIF" ]]; then
+  echo "=== building $SIF (first run only) ==="
+  apptainer pull "$SIF" docker://nvcr.io/nvidia/pytorch:25.08-py3
+fi
+
 echo "### Using CPUs"
-apptainer exec --nv pytorch.sif python pytorch_matmul_scaling_test.py --no-gpu
+apptainer exec --nv "$SIF" python pytorch_matmul_scaling_test.py --no-gpu
 
 echo "### Using GPUs"
-apptainer exec --nv pytorch.sif python pytorch_matmul_scaling_test.py
+apptainer exec --nv "$SIF" python pytorch_matmul_scaling_test.py
