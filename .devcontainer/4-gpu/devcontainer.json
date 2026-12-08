@@ -1,11 +1,11 @@
 {
-  "image": "nvcr.io/nvidia/pytorch:25.08-py3",
-  
-  "runArgs": [
-    "--runtime=nvidia", // "--runtime=amd"
-    "--gpus=all"        // "--gpus='device=1,2'"
-  ],
-  
+  "image": "nvcr.io/nvidia/pytorch:25.08-py3@sha256:ace9a848c0ae543317e3c4763b6b4248961c47902625abfe3c77a0fb931c50fb",
+
+  "runArgs": ["--gpus=all"],
+  // AMD/ROCm hosts: replace the line above with
+  // "--device=/dev/kfd", "--device=/dev/dri", "--group-add=video"
+  // --gpus is NVIDIA-only; it has no AMD equivalent.
+
   "customizations": {
     "vscode": {
       "settings": {
