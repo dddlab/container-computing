@@ -10,7 +10,7 @@
 
 </p>
 
-The following repository contains a number of example Docker based [Development Containers](https://containers.dev/) from our paper. All containers are listed under the `.devcontainer` directory. Along with these containers is a SLURM script and an example GitHub Action discussed in the paper for building and testing images. Additionally included are GitHub Actions for compiling the latest paper PDF and an end-to-end release example of the paper + code. Here is a summary of each example and the systems that they can be run on:
+The following repository contains a number of example Docker based [Development Containers](https://containers.dev/) from our paper. All containers are listed under the `.devcontainer` directory. Along with these containers is a SLURM script. Also included are GitHub Actions for building and testing images and compiling the paper PDF. Here is a summary of each example and the systems that they can be run on:
 
 | Resource Name | Description | Compatible System |
 | --- | --- | --- |
@@ -20,9 +20,8 @@ The following repository contains a number of example Docker based [Development 
 | [`4-gpu`](./.devcontainer/4-gpu/) | [`devcontainer.json`](./.devcontainer/4-gpu/devcontainer.json) for a NVIDIA GPU container image. No Dockerfile is required since a pre-specified image is used. Additional run arguments are passed to activate the NVIDIA runtime and select the desired GPUs. | Any system using Docker container engine with a CUDA 13 enabled NVIDIA GPU |
 | [`5-gui`](./.devcontainer/5-gui/) | GUI in [`devcontainer.json`](./.devcontainer/5-gui/devcontainer.json) as described in Kraut (2024). No Dockerfile is required since a pre-specified image is used. Enables an interactive Ubuntu desktop for container interaction without a terminal. | Any system using Docker container engine |
 | [`slurm-gpu.sh`](./scripts/slurm-gpu.sh) | Using a Docker image as an Apptainer-compatible container via a typical SLURM script. | [TACC Stampede3 cluster](https://tacc.utexas.edu/systems/stampede3/) |
-| [`build-images.yml`](./.github/workflows/build-images.yml) | Builds and verifies a matrix of devcontainer images. | GitHub Actions |
-| [`compile-paper.yml`](./.github/workflows/compile-paper.yml) | Compiles latest manuscript's changes into a PDF by copying repository's scripts and running `make`. | GitHub Actions |
-| [`end-to-end.yml`](./.github/workflows/end-to-end.yml) | A GitHub action workflow that on a versioned release builds and runs all example container workflows (minus GPU and SLURM based ones), pushes the containers onto the GitHub Container Registry, compiles `paper/` based on existing examples, and pushes the newly updated paper via a GitHub release. | GitHub Actions |
+| [`build-images.yml`](./.github/workflows/build-images.yml) | Builds and verifies a matrix of devcontainer images. Is triggered on detected changes and on GitHub release. GitHub releases trigger GitHub Container Repository upload. | GitHub Actions |
+| [`compile-paper.yml`](./.github/workflows/compile-paper.yml) | Compiles latest manuscript's changes into a PDF by copying repository's scripts and running `make`. Is triggered on detected changes and on GitHub release for verification. | GitHub Actions |
 | [`.zenodo.json`](./.zenodo.json) | Metadata used for Zenodo-GitHub archiving integration. Is used to describe the Zenodo deposit for this repository when a GitHub release occurs. | Zenodo Metadata |
 
 > [!NOTE]
