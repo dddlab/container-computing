@@ -4,10 +4,13 @@
     <a href="https://github.com/dddlab/container-computing/actions/workflows/build-images.yml">
         <img alt="Container Build Status" src="https://img.shields.io/github/actions/workflow/status/dddlab/container-computing/build-images.yml?style=flat-square&logo=docsdotrs&label=Container%20Builds">
     </a>
+    <a href="https://github.com/dddlab/container-computing/actions/workflows/compile-paper.yml">
+        <img alt="LaTeX Source Compliation Status" src="https://img.shields.io/github/actions/workflow/status/dddlab/container-computing/compile-paper.yml?style=flat-square&logo=LaTeX&label=LaTeX%20Compliation">
+    </a>
+    <br>
     <a href="https://doi.org/10.5281/zenodo.17095774">
         <img alt="Zenodo Concept DOI Link" src="https://img.shields.io/badge/10.5281%2Fzenodo.17095774-1682D4?style=flat-square&logo=Zenodo&logoColor=white&logoSize=auto">
     </a>
-
 </p>
 
 The following repository contains a number of example Docker based [Development Containers](https://containers.dev/) from our paper. All containers are listed under the `.devcontainer` directory. Along with these containers is a SLURM script. Also included are GitHub Actions for building and testing images and compiling the paper PDF. Here is a summary of each example and the systems that they can be run on:
