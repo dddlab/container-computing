@@ -1,9 +1,13 @@
-# Supplement for "Container-driven Reproducible Research with Development Containers"
+# Supplement for “Container-driven Reproducible Research with Development Containers”
 
 <p align="center">
     <a href="https://github.com/dddlab/container-computing/actions/workflows/build-images.yml">
         <img alt="Container Build Status" src="https://img.shields.io/github/actions/workflow/status/dddlab/container-computing/build-images.yml?style=flat-square&logo=docsdotrs&label=Container%20Builds">
     </a>
+    <a href="https://doi.org/10.5281/zenodo.17095774">
+        <img alt="Zenodo Concept DOI Link" src="https://img.shields.io/badge/10.5281%2Fzenodo.17095774-1682D4?style=flat-square&logo=Zenodo&logoColor=white&logoSize=auto">
+    </a>
+
 </p>
 
 The following repository contains a number of example Docker based [Development Containers](https://containers.dev/) from our paper. All containers are listed under the `.devcontainer` directory. Along with these containers is a SLURM script and an example GitHub Action discussed in the paper for building and testing images. Additionally included are GitHub Actions for compiling the latest paper PDF and an end-to-end release example of the paper + code. Here is a summary of each example and the systems that they can be run on:
@@ -19,9 +23,10 @@ The following repository contains a number of example Docker based [Development 
 | [`build-images.yml`](./.github/workflows/build-images.yml) | Builds and verifies a matrix of devcontainer images. | GitHub Actions |
 | [`compile-paper.yml`](./.github/workflows/compile-paper.yml) | Compiles latest manuscript's changes into a PDF by copying repository's scripts and running `make`. | GitHub Actions |
 | [`end-to-end.yml`](./.github/workflows/end-to-end.yml) | A GitHub action workflow that on a versioned release builds and runs all example container workflows (minus GPU and SLURM based ones), pushes the containers onto the GitHub Container Registry, compiles `paper/` based on existing examples, and pushes the newly updated paper via a GitHub release. | GitHub Actions |
+| [`.zenodo.json`](./.zenodo.json) | Metadata used for Zenodo-GitHub archiving integration. Is used to describe the Zenodo deposit for this repository when a GitHub release occurs. | Zenodo Metadata |
 
 > [!NOTE]
-> Our interactive examples were tested on a limited set of Linux hosts, and the remote, Codespaces, and HPC workflows reflect our experience rather than an exhaustive validation. Benchmark figures are illustrative for one image, precision setting, and machine. Logs for all examples can be found under [`logs`](./logs/).
+> Our interactive examples were tested on a limited set of Linux hosts, and the remote, Codespaces, and HPC workflows reflect our experience rather than an exhaustive validation. Benchmark figures are illustrative for one image, precision setting, and machine. Logs for all examples can be found under [`logs/`](./logs/).
 
 ## Usage
 
