@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - 'paper/**'
-      - !'paper/examples/**'
+      - '!paper/examples/**'
       - '.devcontainer/**'
       - '.github/workflows/**'
       - 'scripts/**'
