@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'paper/**'
+      - !'paper/examples/**'
       - '.devcontainer/**'
       - '.github/workflows/**'
       - 'scripts/**'
@@ -58,14 +59,15 @@ jobs:
           name: paper-pdf
           path: .
 
-      - name: Commit PDF if changed
+      - name: Commit manuscript and examples if changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "25296775+github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Lencevicius_Oh_Container_Manuscript.pdf
+          git add -A paper/examples
           if git diff --cached --quiet; then
             echo "PDF unchanged"
           else
-            git commit -m "docs: update compiled manuscript"
+            git commit -m "Update compiled manuscript and examples"
             git push
           fi
