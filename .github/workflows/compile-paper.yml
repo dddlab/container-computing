@@ -53,6 +53,10 @@ jobs:
       - name: Sync branch
         run: git pull --rebase origin "${{ github.ref_name }}"
 
+      - name: Sync examples on the commit runner
+        working-directory: paper
+        run: ./sync-examples.sh
+
       - name: Download PDF
         uses: actions/download-artifact@v4
         with:
