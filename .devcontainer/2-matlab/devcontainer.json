@@ -1,8 +1,7 @@
 {
-  "image": "ghcr.io/dddlab/container-computing/2-matlab:v0.0.2",
-  // "dockerFile": "Dockerfile",
+  "dockerFile": "Dockerfile",
 
-  "runArgs": ["--shm-size=512M"],  // shared memory required for MATLAB
+  "runArgs": ["--shm-size=512M"],
 
   "forwardPorts": [8888],
   "portsAttributes": {

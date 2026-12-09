@@ -1,0 +1,239 @@
+nvcr.io/nvidia/pytorch@sha256:ace9a848c0ae543317e3c4763b6b4248961c47902625abfe3c77a0fb931c50fb: Pulling from nvidia/pytorch
+32f112e3802c: Pulling fs layer
+46b632fa2f73: Pulling fs layer
+e747b1856825: Pulling fs layer
+d9baadeee38f: Pulling fs layer
+d06dd328b707: Pulling fs layer
+df6cccad7336: Pulling fs layer
+15011fcee676: Pulling fs layer
+2a1201f2fc30: Pulling fs layer
+0ef93087772e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+8629d45276e1: Pulling fs layer
+0f6a044d6350: Pulling fs layer
+0f4a6f8f8768: Pulling fs layer
+0f0de646d4f8: Pulling fs layer
+a4a28ce8d16e: Pulling fs layer
+be7ce341fae6: Pulling fs layer
+044ccaf86eee: Pulling fs layer
+f4f939a3fa1a: Pulling fs layer
+96f32aab4616: Pulling fs layer
+0864323ac6fe: Pulling fs layer
+5627af7d99f4: Pulling fs layer
+673d9516c946: Pulling fs layer
+c69a94c79631: Pulling fs layer
+bf9b4f641e79: Pulling fs layer
+df7854453c71: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+3aec2892f995: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e24c46143134: Pulling fs layer
+dfd887842d33: Pulling fs layer
+a50cd899bea0: Pulling fs layer
+7e0a5d4254a5: Pulling fs layer
+2b380ebe5f45: Pulling fs layer
+5c337c702c69: Pulling fs layer
+b7847465252f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+addd0c4aecaf: Pulling fs layer
+a1c5b2ea7cee: Pulling fs layer
+f34b12b9612f: Pulling fs layer
+e3e7f19c9211: Pulling fs layer
+2596ed4c3546: Pulling fs layer
+02a3a1c24e8b: Pulling fs layer
+64392fc91c50: Pulling fs layer
+7fddc27c7732: Pulling fs layer
+d446698f8e75: Pulling fs layer
+3e4a12604b36: Pulling fs layer
+b76854531c0b: Pulling fs layer
+5bca11cfb3e8: Pulling fs layer
+770595c98c46: Pulling fs layer
+4c9b9d6cc76f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0fdeb33ebcac: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+32bed82b99f8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+a3542880819c: Pulling fs layer
+152fe0b6f2ad: Pulling fs layer
+488534d61e2f: Pulling fs layer
+3483ef541850: Pulling fs layer
+9cf09879913d: Pulling fs layer
+567661e591dc: Pulling fs layer
+153964ea354c: Pulling fs layer
+c7bd7bf404cb: Pulling fs layer
+b739f62fba31: Pulling fs layer
+9ada46ff2dd9: Pulling fs layer
+f6c82d4fa5cb: Pulling fs layer
+9a5f860373de: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+931071dad9d9: Pulling fs layer
+46b632fa2f73: Download complete
+d9baadeee38f: Download complete
+0ef93087772e: Download complete
+a4a28ce8d16e: Download complete
+4f4fb700ef54: Download complete
+15011fcee676: Download complete
+0f4a6f8f8768: Download complete
+8629d45276e1: Download complete
+044ccaf86eee: Download complete
+0f6a044d6350: Download complete
+df7854453c71: Download complete
+a50cd899bea0: Download complete
+c69a94c79631: Download complete
+bf9b4f641e79: Download complete
+dfd887842d33: Download complete
+2b380ebe5f45: Download complete
+32f112e3802c: Download complete
+df6cccad7336: Download complete
+e747b1856825: Download complete
+673d9516c946: Download complete
+02a3a1c24e8b: Download complete
+be7ce341fae6: Download complete
+770595c98c46: Download complete
+0fdeb33ebcac: Download complete
+4c9b9d6cc76f: Download complete
+b76854531c0b: Download complete
+3483ef541850: Download complete
+9a5f860373de: Download complete
+f6c82d4fa5cb: Download complete
+931071dad9d9: Download complete
+152fe0b6f2ad: Download complete
+e24c46143134: Download complete
+9cf09879913d: Download complete
+7e0a5d4254a5: Download complete
+96f32aab4616: Download complete
+e3e7f19c9211: Download complete
+2596ed4c3546: Download complete
+9ada46ff2dd9: Download complete
+a3542880819c: Download complete
+153964ea354c: Download complete
+32f112e3802c: Pull complete
+df6cccad7336: Pull complete
+96f32aab4616: Pull complete
+5bca11cfb3e8: Download complete
+488534d61e2f: Download complete
+3e4a12604b36: Download complete
+f34b12b9612f: Download complete
+c7bd7bf404cb: Download complete
+d446698f8e75: Download complete
+32bed82b99f8: Download complete
+0864323ac6fe: Download complete
+a1c5b2ea7cee: Download complete
+7fddc27c7732: Download complete
+3aec2892f995: Download complete
+567661e591dc: Download complete
+d06dd328b707: Download complete
+5627af7d99f4: Download complete
+addd0c4aecaf: Download complete
+64392fc91c50: Download complete
+0f0de646d4f8: Download complete
+5c337c702c69: Download complete
+b739f62fba31: Download complete
+567661e591dc: Pull complete
+f4f939a3fa1a: Download complete
+3e4a12604b36: Pull complete
+0f4a6f8f8768: Pull complete
+9cf09879913d: Pull complete
+0ef93087772e: Pull complete
+5627af7d99f4: Pull complete
+46b632fa2f73: Pull complete
+d9baadeee38f: Pull complete
+4f4fb700ef54: Pull complete
+15011fcee676: Pull complete
+8629d45276e1: Pull complete
+addd0c4aecaf: Pull complete
+d06dd328b707: Pull complete
+b7847465252f: Download complete
+2a1201f2fc30: Download complete
+2a1201f2fc30: Pull complete
+f6c82d4fa5cb: Pull complete
+a3542880819c: Pull complete
+a1c5b2ea7cee: Pull complete
+2596ed4c3546: Pull complete
+5bca11cfb3e8: Pull complete
+3483ef541850: Pull complete
+e3e7f19c9211: Pull complete
+931071dad9d9: Pull complete
+32bed82b99f8: Pull complete
+7fddc27c7732: Pull complete
+be7ce341fae6: Pull complete
+044ccaf86eee: Pull complete
+488534d61e2f: Pull complete
+673d9516c946: Pull complete
+02a3a1c24e8b: Pull complete
+9a5f860373de: Pull complete
+4c9b9d6cc76f: Pull complete
+64392fc91c50: Pull complete
+770595c98c46: Pull complete
+c69a94c79631: Pull complete
+bf9b4f641e79: Pull complete
+0f6a044d6350: Pull complete
+b739f62fba31: Pull complete
+0f0de646d4f8: Pull complete
+0fdeb33ebcac: Pull complete
+0864323ac6fe: Pull complete
+dfd887842d33: Pull complete
+5c337c702c69: Pull complete
+b7847465252f: Pull complete
+df7854453c71: Pull complete
+a50cd899bea0: Pull complete
+7e0a5d4254a5: Pull complete
+3aec2892f995: Pull complete
+153964ea354c: Pull complete
+e24c46143134: Pull complete
+c7bd7bf404cb: Pull complete
+f34b12b9612f: Pull complete
+9ada46ff2dd9: Pull complete
+f4f939a3fa1a: Pull complete
+a4a28ce8d16e: Pull complete
+b76854531c0b: Pull complete
+d446698f8e75: Pull complete
+2b380ebe5f45: Pull complete
+e747b1856825: Pull complete
+152fe0b6f2ad: Pull complete
+Digest: sha256:ace9a848c0ae543317e3c4763b6b4248961c47902625abfe3c77a0fb931c50fb
+Status: Downloaded newer image for nvcr.io/nvidia/pytorch@sha256:ace9a848c0ae543317e3c4763b6b4248961c47902625abfe3c77a0fb931c50fb
+nvcr.io/nvidia/pytorch:25.08-py3@sha256:ace9a848c0ae543317e3c4763b6b4248961c47902625abfe3c77a0fb931c50fb
+--- pull exit: 0 ---
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 25.08 (build 197421314)
+PyTorch Version 2.8.0a0+34c6371
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: The SHMEM allocation limit is set to the default of 64MB.  This may be
+   insufficient for PyTorch.  NVIDIA recommends the use of the following flags:
+   docker run --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 ...
+
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.159.03
+--- run exit: 0 ---

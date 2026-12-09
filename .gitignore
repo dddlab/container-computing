@@ -1,1 +1,15 @@
+**/.DS_Store
 .ipynb_checkpoints/
+container-pdf/
+revision-tracking/
+*.sif
+*.tar
+
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.pdf
+paper/_minted/

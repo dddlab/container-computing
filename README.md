@@ -1,22 +1,34 @@
-# Supplement for "Container-driven Reproducible Research with Development Containers"
+# Supplement for “Container-driven Reproducible Research with Development Containers”
 
 <p align="center">
-    <a href="https://github.com/dddlab/container-computing/actions/workflows/build-image.yml">
-        <img alt="Container Build Status" src="https://img.shields.io/github/actions/workflow/status/dddlab/container-computing/build-image.yml?style=flat-square&logo=docsdotrs&label=Container%20Builds">
+    <a href="https://github.com/dddlab/container-computing/actions/workflows/build-images.yml">
+        <img alt="Container Build Status" src="https://img.shields.io/github/actions/workflow/status/dddlab/container-computing/build-images.yml?style=flat-square&logo=docsdotrs&label=Container%20Builds">
+    </a>
+    <a href="https://github.com/dddlab/container-computing/actions/workflows/compile-paper.yml">
+        <img alt="LaTeX Source Compliation Status" src="https://img.shields.io/github/actions/workflow/status/dddlab/container-computing/compile-paper.yml?style=flat-square&logo=LaTeX&label=LaTeX%20Compliation">
+    </a>
+    <br>
+    <a href="https://doi.org/10.5281/zenodo.17095774">
+        <img alt="Zenodo Concept DOI Link" src="https://img.shields.io/badge/10.5281%2Fzenodo.17095774-1682D4?style=flat-square&logo=Zenodo&logoColor=white&logoSize=auto">
     </a>
 </p>
 
-The following repository contains a number of example Docker based [Development Containers](https://containers.dev/) from our paper. All containers are listed under the `.devcontainer` directory. Along with these containers is a SLURM script and an example GitHub Action discussed in the paper. Here is a summary of each example and the systems that they can be run on:
+The following repository contains a number of example Docker based [Development Containers](https://containers.dev/) from our paper. All containers are listed under the `.devcontainer` directory. Along with these containers is a SLURM script. Also included are GitHub Actions for building and testing images and compiling the paper PDF. Here is a summary of each example and the systems that they can be run on:
 
 | Resource Name | Description | Compatible System |
 | --- | --- | --- |
 | [`1-minimal`](./.devcontainer/1-minimal/) | [`devcontainer.json`](./.devcontainer/1-minimal/devcontainer.json) for a minimal Ubuntu-based image. No Dockerfile is required since a pre-specified image is used. | Any system using Docker container engine |
 | [`2-matlab`](./.devcontainer/2-matlab/) | [`Dockerfile`](./.devcontainer/2-matlab/Dockerfile) and [`devcontainer.json`](./.devcontainer/2-matlab/devcontainer.json) for a Matlab-based container image. | Any system using Docker container engine |
 | [`3-jupyter`](./.devcontainer/3-jupyter/) | [`Dockerfile`](./.devcontainer/3-jupyter/Dockerfile) and [`devcontainer.json`](./.devcontainer/3-jupyter/devcontainer.json) for a Jupyter-based container image. | Any system using Docker container engine |
-| [`4-gpu`](./.devcontainer/4-gpu/) | [`devcontainer.json`](./.devcontainer/4-gpu/devcontainer.json) for Jupyter-based GPU container image. No Dockerfile is required since a pre-specified image is used. Additional run arguments are passed to activate the NVIDIA runtime and select the desired GPUs. | Any system using Docker container engine with a CUDA 12 enabled NVIDIA GPU |
+| [`4-gpu`](./.devcontainer/4-gpu/) | [`devcontainer.json`](./.devcontainer/4-gpu/devcontainer.json) for a NVIDIA GPU container image. No Dockerfile is required since a pre-specified image is used. Additional run arguments are passed to activate the NVIDIA runtime and select the desired GPUs. | Any system using Docker container engine with a CUDA 13 enabled NVIDIA GPU |
 | [`5-gui`](./.devcontainer/5-gui/) | GUI in [`devcontainer.json`](./.devcontainer/5-gui/devcontainer.json) as described in Kraut (2024). No Dockerfile is required since a pre-specified image is used. Enables an interactive Ubuntu desktop for container interaction without a terminal. | Any system using Docker container engine |
-| [`slurm-gpu.sh`](./slurm-gpu.sh) | Using a Docker image as an Apptainer-compatible container via a typical SLURM script. | [TACC Stampede3 cluster](https://tacc.utexas.edu/systems/stampede3/) |
-| [`example.yml`](./.github/workflows/example.yml) | A GitHub action workflow that builds, runs a test command, and pushes the container to the GitHub Container Registry. | GitHub Actions |
+| [`slurm-gpu.sh`](./scripts/slurm-gpu.sh) | Using a Docker image as an Apptainer-compatible container via a typical SLURM script. | [TACC Stampede3 cluster](https://tacc.utexas.edu/systems/stampede3/) |
+| [`build-images.yml`](./.github/workflows/build-images.yml) | Builds and verifies a matrix of devcontainer images. Is triggered on detected changes and on GitHub release. GitHub releases trigger GitHub Container Repository upload. | GitHub Actions |
+| [`compile-paper.yml`](./.github/workflows/compile-paper.yml) | Compiles latest manuscript's changes into a PDF by copying repository's scripts and running `make`. Is triggered on detected changes and on GitHub release for verification. | GitHub Actions |
+| [`.zenodo.json`](./.zenodo.json) | Metadata used for Zenodo-GitHub archiving integration. Is used to describe the Zenodo deposit for this repository when a GitHub release occurs. | Zenodo Metadata |
+
+> [!NOTE]
+> Our interactive examples were tested on a limited set of Linux hosts, and the remote, Codespaces, and HPC workflows reflect our experience rather than an exhaustive validation. Benchmark figures are illustrative for one image, precision setting, and machine. Logs for all examples can be found under [`logs/`](./logs/).
 
 ## Usage
 
@@ -56,7 +68,7 @@ git clone git@github.com:dddlab/container-computing.git
     <img alt="Selection of available devcontainers" src="imgs/image-3.png">
 </p>
 
-5. If you wish to run the SLURM script, simply schedule it to be run by using `sbatch slurm-gpu.sh` on a compatible system. 
+5. If you wish to run the SLURM script, simply schedule it to be run by scheduling `slurm-gpu.sh` on a compatible system. 
 
 ## Development Container System Requirements
 
@@ -100,29 +112,69 @@ To get started, follow these steps:
 
 ---
 
-## HPC Usage Results
+## High Performance Computing (HPC) Usage Examples & Results
 
-The Docker image, `nvcr.io/nvidia/pytorch:25.08-py3`, was used to test the performance of two systems' scaling test code [`pytorch_matmul_scaling_test.py`](./pytorch_matmul_scaling_test.py) from [Texas Advanced Computing Center's (TACC) repository](https://github.com/TACC/containers_at_tacc). One is a virtual machine on Jetstream2 with NVIDIA A100X-20C and the other is NVIDIA H100 on Stampede3 at TACC. The following Linux commands are used to create an Apptainer image from a Docker image on TACC's Stampede3:
+The Docker image, `nvcr.io/nvidia/pytorch:25.08-py3`, was used to test the performance of two systems' scaling test code [`pytorch_matmul_scaling_test.py`](./scripts/pytorch_matmul_scaling_test.py) from [Texas Advanced Computing Center's (TACC) repository](https://github.com/TACC/containers_at_tacc). One is a virtual machine (VM) on [Jetstream2](https://jetstream-cloud.org/) at Indiana University with an NVIDIA A100 and the other is a SLURM based HPC on [Stampede3](https://tacc.utexas.edu/systems/stampede3/) with an NVIDIA H100. Here are the commands to run the images on each respective system:
+
+### VM and SLURM Instructions
+
+#### Jetstream2:
+
+1. Select the provided Ubuntu 24.04 image using [Jetstream2](https://docs.jetstream-cloud.org/getting-started/first-instance/)'s interface.
+1. Select `g3.xl` GPU flavor (requires GPU allocation).
+1. Let the VM perform initial setup.
+1. Connect to the VM using the "Remote Window" interface by selecting "Connect Current Window to Host...":
+
+<p align="center">
+    <img alt='Image of VS Code "Remote Window" button' src="imgs/image-1.png">
+</p>
+
+5. Follow the steps under **Usage** and select 4-gpu when building a container.
+1. Run the following commands in terminal once the repository is cloned and you're inside it's container:
+
+```sh
+cd scripts/
+python pytorch_matmul_scaling_test.py --no-gpu
+python pytorch_matmul_scaling_test.py
+```
+
+#### TACC Stampede3:
+
+1. Connect to a login node for [Stampede3](https://docs.tacc.utexas.edu/hpc/stampede3/#access-ssh) using the "Remote Window" interface by selecting "Connect Current Window to Host...":
+
+<p align="center">
+    <img alt='Image of VS Code "Remote Window" button' src="imgs/image-1.png">
+</p>
+
+2. Follow step 1 under **Usage** to clone the repository.
+
+3. Run the following commands in terminal in order to switch to the temporary scratch directory, copy the necessary run scripts from cloned repository, load Apptainer, pull the necessary Docker image and convert it to an Apptainer compaitible one, and finally queue the job:
 
 ```sh
 cd $SCRATCH
-module load tacc-apptainer
-apptainer pull pytorch.sif nvcr.io/nvidia/pytorch:25.08-py3
+cp ~/container-computing/scripts/slurm-gpu.sh ./
+cp ~/container-computing/scripts/pytorch_matmul_scaling_test.py ./
+sbatch slurm-gpu.sh
+squeue -u $USER # View status of current jobs
 ```
 
-This Apptainer image is then used in combination with a [SLURM script](./slurm-gpu.sh) to execute the benchmark test. The PyTorch Matrix Multiplication Benchmark (v2.8.0a0+34c6371d24.nv25.08) results are as follows:
+The Docker image is pulled and converted into an Apptainer image which is then used in by the [SLURM script](./scripts/slurm-gpu.sh) to execute the benchmark test. 
 
-  System      | Device | Device Model          | Matrix Size   | Time (s) | Performance       |
- |-------------|--------|-----------------------|---------------|----------|--------------------|
- | Jetstream2  | CPU    | AMD Milan 7713        | 2048 × 2048   | 0.0286   | 601.72 GFLOPS      |
- |             |        |                       | 4096 × 4096   | 0.1330   | 1.03 TFLOPS        |
- |             |        |                       | 8192 × 8192   | 1.0658   | 1.03 TFLOPS        |
- | Stampede3   | CPU    | Intel Xeon Platinum 8468 | 2048 × 2048 | 0.1181   | 145.47 GFLOPS      |
- |             |        |                       | 4096 × 4096   | 0.9293   | 147.89 GFLOPS      |
- |             |        |                       | 8192 × 8192   | 7.5455   | 145.72 GFLOPS      |
- | Jetstream2  | GPU    | NVIDIA A100X-20C      | 2048 × 2048   | 0.0004   | 40.92 TFLOPS       |
- |             |        |                       | 4096 × 4096   | 0.0026   | 52.82 TFLOPS       |
- |             |        |                       | 8192 × 8192   | 0.0192   | 57.15 TFLOPS       |
- | Stampede3   | GPU    | NVIDIA H100           | 2048 × 2048   | 0.0002   | 101.49 TFLOPS      |
- |             |        |                       | 4096 × 4096   | 0.0007   | 204.20 TFLOPS      |
- |             |        |                       | 8192 × 8192   | 0.0050   | 220.89 TFLOPS      |
+### Results
+
+The PyTorch Matrix Multiplication Benchmark is performed over n=5 runs over square matrices sized 2048, 4096, and 8192. The results are as follows:
+
+  System       | Device | Device Model                        | Matrix Size   | Median Time (s) | Performance        |
+ |-------------|--------|-------------------------------------|---------------|-----------------|--------------------|
+ | Jetstream2  | CPU    | AMD EPYC Milan 7713 (32 vCPU)       | 2048 × 2048   | 0.008079        | 2.13 TFLOPS        |
+ |             |        |                                     | 4096 × 4096   | 0.079327        | 1.73 TFLOPS        |
+ |             |        |                                     | 8192 × 8192   | 0.652117        | 1.69 TFLOPS        |
+ | Stampede3   | CPU    | Intel Xeon Platinum 8468 (2x48 CPU) | 2048 × 2048   | 0.115997        | 148.11 GFLOPS      |
+ |             |        |                                     | 4096 × 4096   | 0.930505        | 147.70 GFLOPS      |
+ |             |        |                                     | 8192 × 8192   | 7.559157        | 145.45 GFLOPS      |
+ | Jetstream2  | GPU    | NVIDIA A100 SXM4 40GB               | 2048 × 2048   | 0.000241        | 71.39 TFLOPS       |
+ |             |        |                                     | 4096 × 4096   | 0.001320        | 104.13 TFLOPS      |
+ |             |        |                                     | 8192 × 8192   | 0.009625        | 114.24 TFLOPS      |
+ | Stampede3   | GPU    | NVIDIA H100 SXM5 96GB               | 2048 × 2048   | 0.000066        | 260.62 TFLOPS      |
+ |             |        |                                     | 4096 × 4096   | 0.000353        | 389.64 TFLOPS      |
+ |             |        |                                     | 8192 × 8192   | 0.002497        | 440.32 TFLOPS      |

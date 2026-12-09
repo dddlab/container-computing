@@ -1,0 +1,24 @@
+{
+    "title": "Supplement for “Container-driven Reproducible Research with Development Containers”",
+    "upload_type": "software",
+    "description": "<p>Software supplement for “Container-driven Reproducible Research with Development Containers”. Includes practical guidance on configuring MATLAB, Python, and R environments with VS Code dev containers, along with hardware and HPC deployment considerations. Implemented as Dockerfiles and shell scripts.</p>",
+    "license": "CC0-1.0",
+    "creators": [
+        {
+            "name": "Lencevičius, Ronaldas Paulius",
+            "affiliation": "University of California, Santa Barbara",
+            "orcid": "0000-0002-3297-2651"
+        },
+        {
+            "name": "Oh, Sang-Yun",
+            "affiliation": "University of California, Santa Barbara; Lawrence Berkeley National Laboratory",
+            "orcid": "0000-0002-0364-5109"
+        }
+    ],
+    "keywords": [
+        "containerization",
+        "Docker",
+        "reproducibility",
+        "dev containers"
+    ]
+}

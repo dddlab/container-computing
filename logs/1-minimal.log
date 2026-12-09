@@ -1,0 +1,11 @@
+docker.io/library/ubuntu@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2: Pulling from library/ubuntu
+245c91b0e5fd: Pulling fs layer
+245c91b0e5fd: Download complete
+76ff2a55b4b8: Download complete
+245c91b0e5fd: Pull complete
+Digest: sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
+Status: Downloaded newer image for ubuntu@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
+docker.io/library/ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
+--- pull exit: 0 ---
+Linux 2eb45efe0f6c 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+--- run exit: 0 ---

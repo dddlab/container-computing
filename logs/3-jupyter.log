@@ -1,0 +1,617 @@
+[2026-12-08T03:37:45.435Z] @devcontainers/cli 0.80.0. Node.js v18.19.1. linux 7.0.0-43-generic x64.
+[2026-12-08T03:37:45.537Z] Path 'jupyter/datascience-notebook:r-4.3.3' for input 'quay.io/jupyter/datascience-notebook:r-4.3.3@sha256:4b93f99fc05b7a4d2318bc1a25ca36083132bb9dfdf280c2e7edd7f6a3075a11' failed validation.  Expected path to match regex '/^[a-z0-9]+([._-][a-z0-9]+)*(\/[a-z0-9]+([._-][a-z0-9]+)*)*$/'.
+[2026-12-08T03:38:45.838Z] Start: Run: docker build -f /tmp/devcontainercli-exouser/container-features/0.80.0-1796701125835/Dockerfile-with-features -t local/3-jupyter:test --target dev_containers_target_stage --build-arg _DEV_CONTAINERS_BASE_IMAGE=dev_container_auto_added_stage_label /home/exouser/container-computing-test/.devcontainer/3-jupyter
+[2026-12-08T03:38:45.859Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+
+[2026-12-08T03:38:45.862Z] Sending build context to Docker daemon   8.07kB
+[2026-12-08T03:38:45.863Z] Step 1/13 : ARG _DEV_CONTAINERS_BASE_IMAGE=placeholder
+Step 2/13 : FROM quay.io/jupyter/datascience-notebook:r-4.3.3@sha256:4b93f99fc05b7a4d2318bc1a25ca36083132bb9dfdf280c2e7edd7f6a3075a11 AS dev_container_auto_added_stage_label
+[2026-12-08T03:38:45.896Z]  ---> 4b93f99fc05b
+Step 3/13 : USER root
+[2026-12-08T03:38:50.332Z]  ---> Running in f1e66bb244ab
+[2026-12-08T03:39:07.157Z]  ---> Removed intermediate container f1e66bb244ab
+ ---> 9efc851af83c
+Step 4/13 : RUN apt-get update &&     apt-get install -y --no-install-recommends         lmodern psmisc lsb-release libssl-dev libclang-dev libpq5 libtiff-dev &&     rm -rf /tmp/library-scripts
+[2026-12-08T03:39:07.243Z]  ---> Running in 11e9944ecd37
+[2026-12-08T03:39:07.705Z] Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+[2026-12-08T03:39:07.710Z] Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+[2026-12-08T03:39:08.189Z] Get:3 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2369 kB]
+[2026-12-08T03:39:08.212Z] Get:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+[2026-12-08T03:39:08.337Z] Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+[2026-12-08T03:39:08.462Z] Get:6 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+[2026-12-08T03:39:08.506Z] Get:7 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+[2026-12-08T03:39:08.582Z] Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+[2026-12-08T03:39:08.682Z] Get:9 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1628 kB]
+[2026-12-08T03:39:08.724Z] Get:10 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1570 kB]
+[2026-12-08T03:39:08.776Z] Get:11 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+[2026-12-08T03:39:08.789Z] Get:12 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+[2026-12-08T03:39:09.070Z] Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1914 kB]
+[2026-12-08T03:39:09.080Z] Get:14 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
+[2026-12-08T03:39:09.081Z] Get:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2233 kB]
+[2026-12-08T03:39:09.090Z] Get:16 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
+[2026-12-08T03:39:09.102Z] Get:17 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+[2026-12-08T03:39:09.103Z] Get:18 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+[2026-12-08T03:39:09.103Z] Get:19 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+[2026-12-08T03:39:09.975Z] Fetched 34.7 MB in 3s (13.7 MB/s)
+Reading package lists...
+[2026-12-08T03:39:10.859Z] 
+[2026-12-08T03:39:10.895Z] Reading package lists...
+[2026-12-08T03:39:11.728Z] 
+[2026-12-08T03:39:11.747Z] Building dependency tree...
+[2026-12-08T03:39:11.925Z] 
+Reading state information...
+[2026-12-08T03:39:11.925Z] 
+[2026-12-08T03:39:12.099Z] The following additional packages will be installed:
+  cpp-13 cpp-13-x86-64-linux-gnu g++-13 g++-13-x86-64-linux-gnu gcc-13
+  gcc-13-base gcc-13-x86-64-linux-gnu gcc-14-base gfortran-13
+[2026-12-08T03:39:12.100Z]   gfortran-13-x86-64-linux-gnu libasan8 libatomic1 libcc1-0 libclang-18-dev
+  libclang-common-18-dev libclang1-18 libdeflate-dev libgc1 libgcc-13-dev
+  libgcc-s1 libgfortran-13-dev libgfortran5 libgomp1 libhwasan0 libitm1
+  libjbig-dev libjpeg-dev libjpeg-turbo8-dev libjpeg8-dev liblerc-dev
+  libllvm18 liblsan0 liblzma-dev liblzma5 libobjc-13-dev libobjc4 libquadmath0
+  libsharpyuv-dev libssl3t64 libstdc++-13-dev libstdc++6 libtiff6 libtiffxx6
+  libtsan2 libubsan1 libwebp-dev libwebpdecoder3 libwebpdemux2 libzstd-dev
+[2026-12-08T03:39:12.100Z]   libzstd1 openssl xz-utils zlib1g zlib1g-dev
+[2026-12-08T03:39:12.101Z] Suggested packages:
+  gcc-13-locales cpp-13-doc g++-13-multilib gcc-13-doc gcc-13-multilib
+  gfortran-13-multilib gfortran-13-doc libcoarrays-dev liblzma-doc libssl-doc
+  libstdc++-13-doc
+Recommended packages:
+  libclang-rt-18-dev
+[2026-12-08T03:39:12.248Z] The following NEW packages will be installed:
+  libclang-18-dev libclang-common-18-dev libclang-dev libclang1-18
+[2026-12-08T03:39:12.248Z]   libdeflate-dev libgc1 libjbig-dev libjpeg-dev libjpeg-turbo8-dev
+[2026-12-08T03:39:12.248Z]   libjpeg8-dev liblerc-dev libllvm18 liblzma-dev libobjc-13-dev libobjc4
+[2026-12-08T03:39:12.249Z]   libpq5 libsharpyuv-dev libssl-dev libtiff-dev libtiffxx6 libwebp-dev
+[2026-12-08T03:39:12.250Z]   libwebpdecoder3 libwebpdemux2 libzstd-dev lmodern lsb-release psmisc
+  zlib1g-dev
+[2026-12-08T03:39:12.251Z] The following packages will be upgraded:
+  cpp-13 cpp-13-x86-64-linux-gnu g++-13 g++-13-x86-64-linux-gnu gcc-13
+  gcc-13-base gcc-13-x86-64-linux-gnu gcc-14-base gfortran-13
+[2026-12-08T03:39:12.252Z]   gfortran-13-x86-64-linux-gnu libasan8 libatomic1 libcc1-0 libgcc-13-dev
+  libgcc-s1 libgfortran-13-dev libgfortran5 libgomp1 libhwasan0 libitm1
+  liblsan0 liblzma5 libquadmath0 libssl3t64 libstdc++-13-dev libstdc++6
+[2026-12-08T03:39:12.252Z]   libtiff6 libtsan2 libubsan1 libzstd1 openssl xz-utils zlib1g
+[2026-12-08T03:39:12.483Z] 33 upgraded, 28 newly installed, 0 to remove and 151 not upgraded.
+Need to get 158 MB of archives.
+After this operation, 523 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.1 [3027 kB]
+[2026-12-08T03:39:13.356Z] Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.1 [1184 kB]
+[2026-12-08T03:39:13.382Z] Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2420 kB]
+[2026-12-08T03:39:13.466Z] Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgfortran-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [928 kB]
+[2026-12-08T03:39:13.486Z] Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gfortran-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [11.4 MB]
+[2026-12-08T03:39:13.641Z] Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gfortran-13 amd64 13.3.0-6ubuntu2~24.04.1 [13.9 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.1 [494 kB]
+[2026-12-08T03:39:13.646Z] Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.1 [16.0 kB]
+[2026-12-08T03:39:13.646Z] Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [12.2 MB]
+[2026-12-08T03:39:13.752Z] Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [21.1 MB]
+[2026-12-08T03:39:13.940Z] Get:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [10.7 MB]
+[2026-12-08T03:39:14.034Z] Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.1 [1042 B]
+[2026-12-08T03:39:14.035Z] Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.1 [51.6 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2681 kB]
+[2026-12-08T03:39:14.054Z] Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.1 [2772 kB]
+[2026-12-08T03:39:14.070Z] Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-14-base amd64 14.2.0-4ubuntu2~24.04.1 [51.0 kB]
+[2026-12-08T03:39:14.071Z] Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libstdc++6 amd64 14.2.0-4ubuntu2~24.04.1 [792 kB]
+[2026-12-08T03:39:14.078Z] Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.1 [153 kB]
+[2026-12-08T03:39:14.079Z] Get:19 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.1 [1322 kB]
+[2026-12-08T03:39:14.094Z] Get:20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.1 [29.7 kB]
+[2026-12-08T03:39:14.136Z] Get:21 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.1 [1641 kB]
+[2026-12-08T03:39:14.147Z] Get:22 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgomp1 amd64 14.2.0-4ubuntu2~24.04.1 [148 kB]
+[2026-12-08T03:39:14.148Z] Get:23 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgfortran5 amd64 14.2.0-4ubuntu2~24.04.1 [916 kB]
+[2026-12-08T03:39:14.234Z] Get:24 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.1 [48.0 kB]
+[2026-12-08T03:39:14.235Z] Get:25 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libatomic1 amd64 14.2.0-4ubuntu2~24.04.1 [10.5 kB]
+[2026-12-08T03:39:14.235Z] Get:26 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-s1 amd64 14.2.0-4ubuntu2~24.04.1 [78.4 kB]
+[2026-12-08T03:39:14.236Z] Get:27 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libzstd1 amd64 1.5.5+dfsg2-2ubuntu0.1 [300 kB]
+[2026-12-08T03:39:14.238Z] Get:28 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g amd64 1:1.3.dfsg-3.1ubuntu2.3 [63.2 kB]
+[2026-12-08T03:39:14.239Z] Get:29 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblzma5 amd64 5.6.1+really5.4.5-1ubuntu0.4 [128 kB]
+[2026-12-08T03:39:14.240Z] Get:30 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl3t64 amd64 3.0.13-0ubuntu3.18 [1945 kB]
+[2026-12-08T03:39:14.331Z] Get:31 http://archive.ubuntu.com/ubuntu noble/main amd64 lsb-release all 12.0-2 [6564 B]
+[2026-12-08T03:39:14.332Z] Get:32 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 openssl amd64 3.0.13-0ubuntu3.18 [1002 kB]
+[2026-12-08T03:39:14.339Z] Get:33 http://archive.ubuntu.com/ubuntu noble/main amd64 psmisc amd64 23.7-1build1 [179 kB]
+[2026-12-08T03:39:14.429Z] Get:34 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 xz-utils amd64 5.6.1+really5.4.5-1ubuntu0.4 [267 kB]
+[2026-12-08T03:39:14.431Z] Get:35 http://archive.ubuntu.com/ubuntu noble/main amd64 libgc1 amd64 1:8.2.6-1build1 [90.3 kB]
+[2026-12-08T03:39:14.432Z] Get:36 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libobjc4 amd64 14.2.0-4ubuntu2~24.04.1 [47.1 kB]
+[2026-12-08T03:39:14.432Z] Get:37 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libobjc-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [194 kB]
+[2026-12-08T03:39:14.434Z] Get:38 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libllvm18 amd64 1:18.1.3-1ubuntu1 [27.5 MB]
+[2026-12-08T03:39:14.680Z] Get:39 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libclang1-18 amd64 1:18.1.3-1ubuntu1 [7803 kB]
+[2026-12-08T03:39:14.760Z] Get:40 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libclang-common-18-dev amd64 1:18.1.3-1ubuntu1 [736 kB]
+[2026-12-08T03:39:14.765Z] Get:41 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libclang-18-dev amd64 1:18.1.3-1ubuntu1 [28.8 MB]
+[2026-12-08T03:39:15.043Z] Get:42 http://archive.ubuntu.com/ubuntu noble/universe amd64 libclang-dev amd64 1:18.0-59~exp2 [5424 B]
+Get:43 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libdeflate-dev amd64 1.19-1build1.1 [50.9 kB]
+[2026-12-08T03:39:15.043Z] Get:44 http://archive.ubuntu.com/ubuntu noble/main amd64 libjpeg-turbo8-dev amd64 2.1.5-2ubuntu2 [295 kB]
+[2026-12-08T03:39:15.045Z] Get:45 http://archive.ubuntu.com/ubuntu noble/main amd64 libjpeg8-dev amd64 8c-2ubuntu11 [1484 B]
+[2026-12-08T03:39:15.045Z] Get:46 http://archive.ubuntu.com/ubuntu noble/main amd64 libjpeg-dev amd64 8c-2ubuntu11 [1482 B]
+[2026-12-08T03:39:15.046Z] Get:47 http://archive.ubuntu.com/ubuntu noble/main amd64 liblerc-dev amd64 4.0.0+ds-4ubuntu2 [182 kB]
+[2026-12-08T03:39:15.047Z] Get:48 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpq5 amd64 16.16-0ubuntu0.24.04.1 [155 kB]
+[2026-12-08T03:39:15.048Z] Get:49 http://archive.ubuntu.com/ubuntu noble/main amd64 libsharpyuv-dev amd64 1.3.2-0.4build3 [16.0 kB]
+[2026-12-08T03:39:15.049Z] Get:50 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl-dev amd64 3.0.13-0ubuntu3.18 [2410 kB]
+[2026-12-08T03:39:15.142Z] Get:51 http://archive.ubuntu.com/ubuntu noble/main amd64 libjbig-dev amd64 2.1-6.1ubuntu2 [27.9 kB]
+[2026-12-08T03:39:15.240Z] Get:52 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblzma-dev amd64 5.6.1+really5.4.5-1ubuntu0.4 [176 kB]
+[2026-12-08T03:39:15.241Z] Get:53 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libzstd-dev amd64 1.5.5+dfsg2-2ubuntu0.1 [364 kB]
+[2026-12-08T03:39:15.244Z] Get:54 http://archive.ubuntu.com/ubuntu noble/main amd64 libwebpdemux2 amd64 1.3.2-0.4build3 [12.4 kB]
+[2026-12-08T03:39:15.244Z] Get:55 http://archive.ubuntu.com/ubuntu noble/main amd64 libwebpdecoder3 amd64 1.3.2-0.4build3 [114 kB]
+[2026-12-08T03:39:15.245Z] Get:56 http://archive.ubuntu.com/ubuntu noble/main amd64 libwebp-dev amd64 1.3.2-0.4build3 [367 kB]
+[2026-12-08T03:39:15.248Z] Get:57 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtiff6 amd64 4.5.1+git230720-4ubuntu2.7 [201 kB]
+[2026-12-08T03:39:15.250Z] Get:58 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtiffxx6 amd64 4.5.1+git230720-4ubuntu2.7 [5636 B]
+[2026-12-08T03:39:15.250Z] Get:59 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg-3.1ubuntu2.3 [894 kB]
+[2026-12-08T03:39:15.256Z] Get:60 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtiff-dev amd64 4.5.1+git230720-4ubuntu2.7 [340 kB]
+[2026-12-08T03:39:15.337Z] Get:61 http://archive.ubuntu.com/ubuntu noble/universe amd64 lmodern all 2.005-1 [9542 kB]
+[2026-12-08T03:39:16.141Z] debconf: delaying package configuration, since apt-utils is not installed
+[2026-12-08T03:39:16.193Z] Fetched 158 MB in 3s (50.7 MB/s)
+[2026-12-08T03:39:16.233Z] (Reading database ... 
+[2026-12-08T03:39:16.239Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 
+[2026-12-08T03:39:16.239Z] 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:16.241Z] (Reading database ... 65%
+[2026-12-08T03:39:16.242Z] (Reading database ... 70%
+[2026-12-08T03:39:16.244Z] (Reading database ... 75%
+[2026-12-08T03:39:16.247Z] (Reading database ... 80%
+[2026-12-08T03:39:16.256Z] (Reading database ... 85%
+[2026-12-08T03:39:16.257Z] (Reading database ... 
+[2026-12-08T03:39:16.257Z] 90%
+[2026-12-08T03:39:16.258Z] (Reading database ... 95%
+[2026-12-08T03:39:16.259Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:16.260Z] Preparing to unpack .../00-libasan8_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:16.278Z] Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:16.432Z] Preparing to unpack .../01-libubsan1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:16.448Z] Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:16.556Z] Preparing to unpack .../02-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:16.569Z] Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:19.787Z] Preparing to unpack .../03-libgfortran-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:19.804Z] Unpacking libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:19.915Z] Preparing to unpack .../04-gfortran-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:19.928Z] Unpacking gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:20.241Z] Preparing to unpack .../05-gfortran-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:20.256Z] Unpacking gfortran-13 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:20.306Z] Preparing to unpack .../06-gcc-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:20.319Z] Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:20.395Z] Preparing to unpack .../07-g++-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:20.408Z] Unpacking g++-13 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:20.462Z] Preparing to unpack .../08-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:20.478Z] Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:20.761Z] Preparing to unpack .../09-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:20.773Z] Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:21.267Z] Preparing to unpack .../10-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:21.283Z] Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:21.547Z] Preparing to unpack .../11-cpp-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:21.565Z] Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:21.611Z] Preparing to unpack .../12-gcc-13-base_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:21.627Z] Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:21.676Z] Preparing to unpack .../13-libgcc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:21.689Z] Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) over (13.3.0-6ubuntu2~24.04) ...
+[2026-12-08T03:39:22.382Z] Preparing to unpack .../14-libtsan2_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:22.400Z] Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:22.544Z] Preparing to unpack .../15-gcc-14-base_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:22.560Z] Unpacking gcc-14-base:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:22.647Z] Setting up gcc-14-base:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:22.721Z] (Reading database ... 
+[2026-12-08T03:39:22.725Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:22.728Z] (Reading database ... 65%
+[2026-12-08T03:39:22.730Z] (Reading database ... 70%
+[2026-12-08T03:39:22.732Z] (Reading database ... 75%
+[2026-12-08T03:39:22.739Z] (Reading database ... 80%
+[2026-12-08T03:39:22.754Z] (Reading database ... 85%
+[2026-12-08T03:39:22.756Z] (Reading database ... 90%
+[2026-12-08T03:39:22.757Z] (Reading database ... 95%
+[2026-12-08T03:39:22.759Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:22.763Z] Preparing to unpack .../libstdc++6_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:22.803Z] Unpacking libstdc++6:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.273Z] Setting up libstdc++6:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:23.340Z] (Reading database ... 
+[2026-12-08T03:39:23.346Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:23.346Z] (Reading database ... 65%
+[2026-12-08T03:39:23.347Z] (Reading database ... 70%
+[2026-12-08T03:39:23.349Z] (Reading database ... 75%
+[2026-12-08T03:39:23.353Z] (Reading database ... 80%
+[2026-12-08T03:39:23.362Z] (Reading database ... 85%
+[2026-12-08T03:39:23.363Z] (Reading database ... 90%
+[2026-12-08T03:39:23.364Z] (Reading database ... 95%
+[2026-12-08T03:39:23.366Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:23.367Z] Preparing to unpack .../0-libquadmath0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:23.385Z] Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.449Z] Preparing to unpack .../1-liblsan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:23.464Z] Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.568Z] Preparing to unpack .../2-libitm1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:23.587Z] Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.658Z] Preparing to unpack .../3-libhwasan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:23.678Z] Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.787Z] Preparing to unpack .../4-libgomp1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:23.803Z] Unpacking libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.868Z] Preparing to unpack .../5-libgfortran5_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:23.884Z] Unpacking libgfortran5:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:23.984Z] Preparing to unpack .../6-libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:24.002Z] Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:24.072Z] Preparing to unpack .../7-libatomic1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:24.101Z] Unpacking libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:24.160Z] Preparing to unpack .../8-libgcc-s1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:24.180Z] Unpacking libgcc-s1:amd64 (14.2.0-4ubuntu2~24.04.1) over (14.2.0-4ubuntu2~24.04) ...
+[2026-12-08T03:39:24.255Z] Setting up libgcc-s1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:24.322Z] (Reading database ... 
+[2026-12-08T03:39:24.328Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:24.329Z] (Reading database ... 65%
+[2026-12-08T03:39:24.331Z] (Reading database ... 70%
+[2026-12-08T03:39:24.333Z] (Reading database ... 75%
+[2026-12-08T03:39:24.338Z] (Reading database ... 80%
+[2026-12-08T03:39:24.350Z] (Reading database ... 85%
+[2026-12-08T03:39:24.352Z] (Reading database ... 90%
+[2026-12-08T03:39:24.353Z] (Reading database ... 95%
+[2026-12-08T03:39:24.355Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:24.357Z] Preparing to unpack .../libzstd1_1.5.5+dfsg2-2ubuntu0.1_amd64.deb ...
+[2026-12-08T03:39:24.373Z] Unpacking libzstd1:amd64 (1.5.5+dfsg2-2ubuntu0.1) over (1.5.5+dfsg2-2build1.1) ...
+[2026-12-08T03:39:24.455Z] Setting up libzstd1:amd64 (1.5.5+dfsg2-2ubuntu0.1) ...
+[2026-12-08T03:39:24.516Z] (Reading database ... 
+[2026-12-08T03:39:24.520Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:24.521Z] (Reading database ... 65%
+[2026-12-08T03:39:24.523Z] (Reading database ... 70%
+[2026-12-08T03:39:24.524Z] (Reading database ... 75%
+[2026-12-08T03:39:24.529Z] (Reading database ... 80%
+[2026-12-08T03:39:24.538Z] (Reading database ... 85%
+[2026-12-08T03:39:24.539Z] (Reading database ... 90%
+[2026-12-08T03:39:24.540Z] (Reading database ... 95%
+[2026-12-08T03:39:24.541Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:24.543Z] Preparing to unpack .../zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb ...
+[2026-12-08T03:39:24.559Z] Unpacking zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.3) over (1:1.3.dfsg-3.1ubuntu2.1) ...
+[2026-12-08T03:39:24.626Z] Setting up zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+[2026-12-08T03:39:24.688Z] (Reading database ... 
+[2026-12-08T03:39:24.693Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:24.695Z] (Reading database ... 65%
+[2026-12-08T03:39:24.696Z] (Reading database ... 70%
+[2026-12-08T03:39:24.698Z] (Reading database ... 75%
+[2026-12-08T03:39:24.702Z] (Reading database ... 80%
+[2026-12-08T03:39:24.712Z] (Reading database ... 85%
+[2026-12-08T03:39:24.714Z] (Reading database ... 90%
+[2026-12-08T03:39:24.715Z] (Reading database ... 95%
+[2026-12-08T03:39:24.717Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:24.718Z] Preparing to unpack .../liblzma5_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb ...
+[2026-12-08T03:39:24.736Z] Unpacking liblzma5:amd64 (5.6.1+really5.4.5-1ubuntu0.4) over (5.6.1+really5.4.5-1ubuntu0.2) ...
+[2026-12-08T03:39:24.816Z] Setting up liblzma5:amd64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+[2026-12-08T03:39:24.878Z] (Reading database ... 
+[2026-12-08T03:39:24.884Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 
+[2026-12-08T03:39:24.884Z] 60%
+[2026-12-08T03:39:24.885Z] (Reading database ... 65%
+[2026-12-08T03:39:24.887Z] (Reading database ... 70%
+[2026-12-08T03:39:24.888Z] (Reading database ... 75%
+[2026-12-08T03:39:24.894Z] (Reading database ... 80%
+[2026-12-08T03:39:24.905Z] (Reading database ... 85%
+[2026-12-08T03:39:24.907Z] (Reading database ... 
+[2026-12-08T03:39:24.908Z] 90%(Reading database ... 95%
+[2026-12-08T03:39:24.909Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:24.911Z] Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.18_amd64.deb ...
+[2026-12-08T03:39:24.932Z] Unpacking libssl3t64:amd64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.5) ...
+[2026-12-08T03:39:25.072Z] Setting up libssl3t64:amd64 (3.0.13-0ubuntu3.18) ...
+[2026-12-08T03:39:25.131Z] Selecting previously unselected package lsb-release.
+(Reading database ... 
+[2026-12-08T03:39:25.136Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:39:25.137Z] (Reading database ... 65%
+[2026-12-08T03:39:25.139Z] (Reading database ... 70%
+[2026-12-08T03:39:25.140Z] (Reading database ... 75%
+[2026-12-08T03:39:25.145Z] (Reading database ... 80%
+[2026-12-08T03:39:25.154Z] (Reading database ... 85%
+[2026-12-08T03:39:25.156Z] (Reading database ... 90%
+[2026-12-08T03:39:25.156Z] (Reading database ... 95%
+[2026-12-08T03:39:25.158Z] (Reading database ... 100%(Reading database ... 52854 files and directories currently installed.)
+[2026-12-08T03:39:25.159Z] Preparing to unpack .../00-lsb-release_12.0-2_all.deb ...
+[2026-12-08T03:39:25.165Z] Unpacking lsb-release (12.0-2) ...
+[2026-12-08T03:39:25.230Z] Preparing to unpack .../01-openssl_3.0.13-0ubuntu3.18_amd64.deb ...
+[2026-12-08T03:39:25.250Z] Unpacking openssl (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.5) ...
+[2026-12-08T03:39:25.347Z] Selecting previously unselected package psmisc.
+[2026-12-08T03:39:25.350Z] Preparing to unpack .../02-psmisc_23.7-1build1_amd64.deb ...
+[2026-12-08T03:39:25.356Z] Unpacking psmisc (23.7-1build1) ...
+[2026-12-08T03:39:25.419Z] Preparing to unpack .../03-xz-utils_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb ...
+[2026-12-08T03:39:25.437Z] Unpacking xz-utils (5.6.1+really5.4.5-1ubuntu0.4) over (5.6.1+really5.4.5-1ubuntu0.2) ...
+[2026-12-08T03:39:25.539Z] Selecting previously unselected package libgc1:amd64.
+[2026-12-08T03:39:25.543Z] Preparing to unpack .../04-libgc1_1%3a8.2.6-1build1_amd64.deb ...
+[2026-12-08T03:39:25.549Z] Unpacking libgc1:amd64 (1:8.2.6-1build1) ...
+[2026-12-08T03:39:25.612Z] Selecting previously unselected package libobjc4:amd64.
+[2026-12-08T03:39:25.615Z] Preparing to unpack .../05-libobjc4_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:25.622Z] Unpacking libobjc4:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:25.670Z] Selecting previously unselected package libobjc-13-dev:amd64.
+[2026-12-08T03:39:25.674Z] Preparing to unpack .../06-libobjc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+[2026-12-08T03:39:25.678Z] Unpacking libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:25.739Z] Selecting previously unselected package libllvm18:amd64.
+[2026-12-08T03:39:25.743Z] Preparing to unpack .../07-libllvm18_1%3a18.1.3-1ubuntu1_amd64.deb ...
+[2026-12-08T03:39:25.749Z] Unpacking libllvm18:amd64 (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:26.322Z] Selecting previously unselected package libclang1-18.
+[2026-12-08T03:39:26.332Z] Preparing to unpack .../08-libclang1-18_1%3a18.1.3-1ubuntu1_amd64.deb ...
+[2026-12-08T03:39:26.337Z] Unpacking libclang1-18 (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:26.543Z] Selecting previously unselected package libclang-common-18-dev:amd64.
+[2026-12-08T03:39:26.552Z] Preparing to unpack .../09-libclang-common-18-dev_1%3a18.1.3-1ubuntu1_amd64.deb ...
+[2026-12-08T03:39:26.560Z] Unpacking libclang-common-18-dev:amd64 (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:26.712Z] Selecting previously unselected package libclang-18-dev.
+[2026-12-08T03:39:26.719Z] Preparing to unpack .../10-libclang-18-dev_1%3a18.1.3-1ubuntu1_amd64.deb ...
+[2026-12-08T03:39:26.725Z] Unpacking libclang-18-dev (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:27.896Z] Selecting previously unselected package libclang-dev.
+[2026-12-08T03:39:27.902Z] Preparing to unpack .../11-libclang-dev_1%3a18.0-59~exp2_amd64.deb ...
+[2026-12-08T03:39:27.909Z] Unpacking libclang-dev (1:18.0-59~exp2) ...
+[2026-12-08T03:39:27.952Z] Selecting previously unselected package libdeflate-dev:amd64.
+[2026-12-08T03:39:27.957Z] Preparing to unpack .../12-libdeflate-dev_1.19-1build1.1_amd64.deb ...
+[2026-12-08T03:39:27.967Z] Unpacking libdeflate-dev:amd64 (1.19-1build1.1) ...
+[2026-12-08T03:39:28.013Z] Selecting previously unselected package libjpeg-turbo8-dev:amd64.
+[2026-12-08T03:39:28.018Z] Preparing to unpack .../13-libjpeg-turbo8-dev_2.1.5-2ubuntu2_amd64.deb ...
+[2026-12-08T03:39:28.023Z] Unpacking libjpeg-turbo8-dev:amd64 (2.1.5-2ubuntu2) ...
+[2026-12-08T03:39:28.078Z] Selecting previously unselected package libjpeg8-dev:amd64.
+[2026-12-08T03:39:28.083Z] Preparing to unpack .../14-libjpeg8-dev_8c-2ubuntu11_amd64.deb ...
+[2026-12-08T03:39:28.088Z] Unpacking libjpeg8-dev:amd64 (8c-2ubuntu11) ...
+[2026-12-08T03:39:28.136Z] Selecting previously unselected package libjpeg-dev:amd64.
+[2026-12-08T03:39:28.139Z] Preparing to unpack .../15-libjpeg-dev_8c-2ubuntu11_amd64.deb ...
+[2026-12-08T03:39:28.145Z] Unpacking libjpeg-dev:amd64 (8c-2ubuntu11) ...
+[2026-12-08T03:39:28.192Z] Selecting previously unselected package liblerc-dev:amd64.
+[2026-12-08T03:39:28.195Z] Preparing to unpack .../16-liblerc-dev_4.0.0+ds-4ubuntu2_amd64.deb ...
+[2026-12-08T03:39:28.200Z] Unpacking liblerc-dev:amd64 (4.0.0+ds-4ubuntu2) ...
+[2026-12-08T03:39:28.258Z] Selecting previously unselected package libpq5:amd64.
+[2026-12-08T03:39:28.261Z] Preparing to unpack .../17-libpq5_16.16-0ubuntu0.24.04.1_amd64.deb ...
+[2026-12-08T03:39:28.266Z] Unpacking libpq5:amd64 (16.16-0ubuntu0.24.04.1) ...
+[2026-12-08T03:39:28.313Z] Selecting previously unselected package libsharpyuv-dev:amd64.
+[2026-12-08T03:39:28.316Z] Preparing to unpack .../18-libsharpyuv-dev_1.3.2-0.4build3_amd64.deb ...
+[2026-12-08T03:39:28.321Z] Unpacking libsharpyuv-dev:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:28.370Z] Selecting previously unselected package libssl-dev:amd64.
+[2026-12-08T03:39:28.375Z] Preparing to unpack .../19-libssl-dev_3.0.13-0ubuntu3.18_amd64.deb ...
+[2026-12-08T03:39:28.379Z] Unpacking libssl-dev:amd64 (3.0.13-0ubuntu3.18) ...
+[2026-12-08T03:39:28.512Z] Selecting previously unselected package libjbig-dev:amd64.
+[2026-12-08T03:39:28.516Z] Preparing to unpack .../20-libjbig-dev_2.1-6.1ubuntu2_amd64.deb ...
+[2026-12-08T03:39:28.522Z] Unpacking libjbig-dev:amd64 (2.1-6.1ubuntu2) ...
+[2026-12-08T03:39:28.568Z] Selecting previously unselected package liblzma-dev:amd64.
+[2026-12-08T03:39:28.573Z] Preparing to unpack .../21-liblzma-dev_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb ...
+[2026-12-08T03:39:28.580Z] Unpacking liblzma-dev:amd64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+[2026-12-08T03:39:28.632Z] Selecting previously unselected package libzstd-dev:amd64.
+[2026-12-08T03:39:28.637Z] Preparing to unpack .../22-libzstd-dev_1.5.5+dfsg2-2ubuntu0.1_amd64.deb ...
+[2026-12-08T03:39:28.642Z] Unpacking libzstd-dev:amd64 (1.5.5+dfsg2-2ubuntu0.1) ...
+[2026-12-08T03:39:28.697Z] Selecting previously unselected package libwebpdemux2:amd64.
+[2026-12-08T03:39:28.702Z] Preparing to unpack .../23-libwebpdemux2_1.3.2-0.4build3_amd64.deb ...
+[2026-12-08T03:39:28.709Z] Unpacking libwebpdemux2:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:28.771Z] Selecting previously unselected package libwebpdecoder3:amd64.
+[2026-12-08T03:39:28.775Z] Preparing to unpack .../24-libwebpdecoder3_1.3.2-0.4build3_amd64.deb ...
+[2026-12-08T03:39:28.790Z] Unpacking libwebpdecoder3:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:28.848Z] Selecting previously unselected package libwebp-dev:amd64.
+[2026-12-08T03:39:28.853Z] Preparing to unpack .../25-libwebp-dev_1.3.2-0.4build3_amd64.deb ...
+[2026-12-08T03:39:28.858Z] Unpacking libwebp-dev:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:28.955Z] Preparing to unpack .../26-libtiff6_4.5.1+git230720-4ubuntu2.7_amd64.deb ...
+[2026-12-08T03:39:28.986Z] Unpacking libtiff6:amd64 (4.5.1+git230720-4ubuntu2.7) over (4.5.1+git230720-4ubuntu2.2) ...
+[2026-12-08T03:39:29.186Z] Selecting previously unselected package libtiffxx6:amd64.
+[2026-12-08T03:39:29.191Z] Preparing to unpack .../27-libtiffxx6_4.5.1+git230720-4ubuntu2.7_amd64.deb ...
+[2026-12-08T03:39:29.197Z] Unpacking libtiffxx6:amd64 (4.5.1+git230720-4ubuntu2.7) ...
+[2026-12-08T03:39:29.269Z] Selecting previously unselected package zlib1g-dev:amd64.
+[2026-12-08T03:39:29.273Z] Preparing to unpack .../28-zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb ...
+[2026-12-08T03:39:29.278Z] Unpacking zlib1g-dev:amd64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+[2026-12-08T03:39:29.330Z] Selecting previously unselected package libtiff-dev:amd64.
+[2026-12-08T03:39:29.335Z] Preparing to unpack .../29-libtiff-dev_4.5.1+git230720-4ubuntu2.7_amd64.deb ...
+[2026-12-08T03:39:29.342Z] Unpacking libtiff-dev:amd64 (4.5.1+git230720-4ubuntu2.7) ...
+[2026-12-08T03:39:29.406Z] Selecting previously unselected package lmodern.
+[2026-12-08T03:39:29.408Z] Preparing to unpack .../30-lmodern_2.005-1_all.deb ...
+[2026-12-08T03:39:29.413Z] Unpacking lmodern (2.005-1) ...
+[2026-12-08T03:39:30.276Z] Setting up libjpeg-turbo8-dev:amd64 (2.1.5-2ubuntu2) ...
+[2026-12-08T03:39:30.291Z] Setting up libzstd-dev:amd64 (1.5.5+dfsg2-2ubuntu0.1) ...
+[2026-12-08T03:39:30.305Z] Setting up psmisc (23.7-1build1) ...
+[2026-12-08T03:39:30.318Z] Setting up libwebpdemux2:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:30.331Z] Setting up libpq5:amd64 (16.16-0ubuntu0.24.04.1) ...
+[2026-12-08T03:39:30.345Z] Setting up libjbig-dev:amd64 (2.1-6.1ubuntu2) ...
+[2026-12-08T03:39:30.361Z] Setting up libwebpdecoder3:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:30.383Z] Setting up libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.402Z] Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.416Z] Setting up xz-utils (5.6.1+really5.4.5-1ubuntu0.4) ...
+[2026-12-08T03:39:30.443Z] Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.456Z] Setting up libssl-dev:amd64 (3.0.13-0ubuntu3.18) ...
+[2026-12-08T03:39:30.469Z] Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.482Z] Setting up liblerc-dev:amd64 (4.0.0+ds-4ubuntu2) ...
+[2026-12-08T03:39:30.500Z] Setting up libclang-common-18-dev:amd64 (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:30.515Z] Setting up libgc1:amd64 (1:8.2.6-1build1) ...
+[2026-12-08T03:39:30.530Z] Setting up libgfortran5:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.543Z] Setting up liblzma-dev:amd64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+[2026-12-08T03:39:30.557Z] Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.571Z] Setting up zlib1g-dev:amd64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+[2026-12-08T03:39:30.588Z] Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.601Z] Setting up libtiff6:amd64 (4.5.1+git230720-4ubuntu2.7) ...
+[2026-12-08T03:39:30.621Z] Setting up lmodern (2.005-1) ...
+[2026-12-08T03:39:30.784Z] Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.797Z] Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.814Z] Setting up libjpeg8-dev:amd64 (8c-2ubuntu11) ...
+[2026-12-08T03:39:30.830Z] Setting up lsb-release (12.0-2) ...
+[2026-12-08T03:39:30.842Z] Setting up libsharpyuv-dev:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:30.858Z] Setting up openssl (3.0.13-0ubuntu3.18) ...
+[2026-12-08T03:39:30.881Z] Setting up libtiffxx6:amd64 (4.5.1+git230720-4ubuntu2.7) ...
+[2026-12-08T03:39:30.894Z] Setting up libdeflate-dev:amd64 (1.19-1build1.1) ...
+[2026-12-08T03:39:30.909Z] Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.922Z] Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.936Z] Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.953Z] Setting up libllvm18:amd64 (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:30.968Z] Setting up libclang1-18 (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:30.982Z] Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:30.995Z] Setting up libjpeg-dev:amd64 (8c-2ubuntu11) ...
+[2026-12-08T03:39:31.009Z] Setting up libobjc4:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.023Z] Setting up libwebp-dev:amd64 (1.3.2-0.4build3) ...
+[2026-12-08T03:39:31.039Z] Setting up libtiff-dev:amd64 (4.5.1+git230720-4ubuntu2.7) ...
+[2026-12-08T03:39:31.052Z] Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.063Z] Setting up libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.076Z] Setting up libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.089Z] Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.101Z] Setting up cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.118Z] Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.129Z] Setting up gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.141Z] Setting up libclang-18-dev (1:18.1.3-1ubuntu1) ...
+[2026-12-08T03:39:31.158Z] Setting up gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.173Z] Setting up libclang-dev (1:18.0-59~exp2) ...
+[2026-12-08T03:39:31.191Z] Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.204Z] Setting up gfortran-13 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.216Z] Setting up g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+[2026-12-08T03:39:31.229Z] Processing triggers for libc-bin (2.39-0ubuntu8.5) ...
+[2026-12-08T03:39:31.282Z] Processing triggers for tex-common (6.18) ...
+[2026-12-08T03:39:31.356Z] Running mktexlsr. This may take some time... 
+[2026-12-08T03:39:31.423Z] done.
+[2026-12-08T03:39:31.494Z] Running updmap-sys. This may take some time... 
+[2026-12-08T03:39:32.094Z] done.
+[2026-12-08T03:39:32.096Z] Running mktexlsr /var/lib/texmf ... 
+[2026-12-08T03:39:32.137Z] done.
+[2026-12-08T03:39:32.148Z] Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+[2026-12-08T03:40:23.289Z]  ---> Removed intermediate container 11e9944ecd37
+ ---> 13e16d1753ae
+Step 5/13 : ARG RSTUDIO_VER="2025.05.1-513"
+[2026-12-08T03:40:23.919Z]  ---> Running in e57363e09be8
+[2026-12-08T03:40:40.733Z]  ---> Removed intermediate container e57363e09be8
+ ---> 8b67a9f0aa19
+Step 6/13 : ARG RSTUDIO_URL="https://download2.rstudio.org/server/jammy/amd64"
+[2026-12-08T03:40:40.823Z]  ---> Running in eb3e555eda57
+[2026-12-08T03:40:59.350Z]  ---> Removed intermediate container eb3e555eda57
+ ---> 9ff44c28bf04
+Step 7/13 : ARG RSTUDIO_SHA256="8e49ca68d154d5d17ae5fcc386e9c93473f9b73f6f573a1511866051e288b547"
+[2026-12-08T03:40:59.675Z]  ---> Running in 7a32b473f5ac
+[2026-12-08T03:41:17.389Z]  ---> Removed intermediate container 7a32b473f5ac
+ ---> db267d3aedc0
+Step 8/13 : RUN wget -q "${RSTUDIO_URL}/rstudio-server-${RSTUDIO_VER}-amd64.deb" &&     echo "${RSTUDIO_SHA256}  rstudio-server-${RSTUDIO_VER}-amd64.deb" | sha256sum -c - &&     apt-get install -yq --no-install-recommends ./rstudio-server-${RSTUDIO_VER}-amd64.deb &&     rm -f ./rstudio-server-${RSTUDIO_VER}-amd64.deb &&     apt-get clean &&     rm -rf /var/lib/apt/lists/* &&     chmod 1777 /var/run/rstudio-server &&     chmod 777 /etc/rstudio/rsession.conf
+[2026-12-08T03:41:17.643Z]  ---> Running in b58eb37c2ac8
+[2026-12-08T03:41:18.449Z] rstudio-server-2025.05.1-513-amd64.deb: OK
+[2026-12-08T03:41:18.464Z] Reading package lists...
+[2026-12-08T03:41:19.370Z] 
+[2026-12-08T03:41:19.391Z] Building dependency tree...
+[2026-12-08T03:41:19.566Z] 
+Reading state information...
+[2026-12-08T03:41:19.729Z] Suggested packages:
+  r-base
+[2026-12-08T03:41:19.756Z] The following NEW packages will be installed:
+  rstudio-server
+[2026-12-08T03:41:20.404Z] 0 upgraded, 1 newly installed, 0 to remove and 151 not upgraded.
+Need to get 0 B/135 MB of archives.
+After this operation, 633 MB of additional disk space will be used.
+Get:1 /home/jovyan/rstudio-server-2025.05.1-513-amd64.deb rstudio-server amd64 2025.05.1+513 [135 MB]
+[2026-12-08T03:41:20.549Z] debconf: delaying package configuration, since apt-utils is not installed
+[2026-12-08T03:41:20.633Z] Selecting previously unselected package rstudio-server.
+(Reading database ... 
+[2026-12-08T03:41:20.640Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%
+[2026-12-08T03:41:20.641Z] (Reading database ... 65%
+[2026-12-08T03:41:20.642Z] (Reading database ... 70%
+[2026-12-08T03:41:20.645Z] (Reading database ... 75%
+[2026-12-08T03:41:20.654Z] (Reading database ... 80%
+[2026-12-08T03:41:20.655Z] (Reading database ... 85%
+[2026-12-08T03:41:20.657Z] (Reading database ... 90%
+[2026-12-08T03:41:20.658Z] (Reading database ... 95%
+[2026-12-08T03:41:20.659Z] (Reading database ... 100%(Reading database ... 56028 files and directories currently installed.)
+[2026-12-08T03:41:20.661Z] Preparing to unpack .../rstudio-server-2025.05.1-513-amd64.deb ...
+[2026-12-08T03:41:20.666Z] Unpacking rstudio-server (2025.05.1+513) ...
+[2026-12-08T03:41:29.690Z] Setting up rstudio-server (2025.05.1+513) ...
+[2026-12-08T03:41:29.849Z] TTY detected. Printing informational message about logging configuration. Logging configuration loaded from '/etc/rstudio/logging.conf'. Logging to '/var/log/rstudio/rstudio-server/rserver.log'.
+[2026-12-08T03:41:29.862Z] TTY detected. Printing informational message about logging configuration. Logging configuration loaded from '/etc/rstudio/logging.conf'. Logging to '/var/log/rstudio/rstudio-server/rserver.log'.
+[2026-12-08T03:42:13.303Z]  ---> Removed intermediate container b58eb37c2ac8
+ ---> 31ed8aded0f2
+Step 9/13 : USER ${NB_USER}
+[2026-12-08T03:42:13.909Z]  ---> Running in c8bf22fdf812
+[2026-12-08T03:42:31.234Z]  ---> Removed intermediate container c8bf22fdf812
+ ---> 341013cd5183
+Step 10/13 : RUN mamba install -y -c conda-forge --freeze-installed         jupyter-rsession-proxy=2.2.0 &&     mamba clean --all
+[2026-12-08T03:42:31.309Z]  ---> Running in 6bfd47159c22
+[2026-12-08T03:42:49.074Z] 
+Pinned packages:
+
+  - python=3.12
+
+Pinned packages:
+
+  - python=3.12
+
+[2026-12-08T03:43:08.881Z] 
+Transaction
+
+  Prefix: /opt/conda
+
+  Updating specs:
+
+   - jupyter-rsession-proxy=2.2.0
+
+
+  Package                   Version  Build         Channel         Size
+─────────────────────────────────────────────────────────────────────────
+  Install:
+─────────────────────────────────────────────────────────────────────────
+
+  + jupyter-rsession-proxy    2.2.0  pyhd8ed1ab_0  conda-forge     11kB
+
+  Summary:
+
+  Install: 1 packages
+
+  Total download: 11kB
+
+─────────────────────────────────────────────────────────────────────────
+
+
+
+Transaction starting
+[2026-12-08T03:43:09.050Z] Linking jupyter-rsession-proxy-2.2.0-pyhd8ed1ab_0
+[2026-12-08T03:43:09.293Z] 
+Transaction finished
+
+[2026-12-08T03:43:09.341Z] Collect information..
+Cleaning index cache..
+[2026-12-08T03:43:09.411Z] Cleaning lock files..
+[2026-12-08T03:43:09.413Z]   Package file                                       Size
+───────────────────────────────────────────────────────────
+  /opt/conda/pkgs
+───────────────────────────────────────────────────────────
+
+  jupyter-rsession-proxy-2.2.0-pyhd8ed1ab_0.conda    11kB
+
+  /home/jovyan/.mamba/pkgs
+───────────────────────────────────────────────────────────
+
+
+  
+───────────────────────────────────────────────────────────
+
+  Total size:                                        11kB
+Cleaning tarballs..
+
+Remove tarballs: [Y/n] 
+[2026-12-08T03:43:09.413Z] Cleaning packages..
+[2026-12-08T03:43:27.740Z]  ---> Removed intermediate container 6bfd47159c22
+ ---> 794534829658
+Step 11/13 : RUN pip install radian==0.6.11
+[2026-12-08T03:43:27.828Z]  ---> Running in 82b33eec9ef8
+[2026-12-08T03:43:28.430Z] Collecting radian==0.6.11
+[2026-12-08T03:43:28.700Z]   Downloading radian-0.6.11.tar.gz (53 kB)
+[2026-12-08T03:43:28.727Z]   Preparing metadata (setup.py): started
+[2026-12-08T03:43:29.641Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-08T03:43:29.803Z] Collecting rchitect<0.5.0,>=0.4.6 (from radian==0.6.11)
+[2026-12-08T03:43:30.128Z]   Downloading rchitect-0.4.10-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (4.2 kB)
+[2026-12-08T03:43:30.137Z] Requirement already satisfied: prompt_toolkit<3.1,>=3.0.41 in /opt/conda/lib/python3.12/site-packages (from radian==0.6.11) (3.0.51)
+[2026-12-08T03:43:30.137Z] Requirement already satisfied: pygments>=2.5.0 in /opt/conda/lib/python3.12/site-packages (from radian==0.6.11) (2.19.2)
+[2026-12-08T03:43:30.138Z] Requirement already satisfied: wcwidth in /opt/conda/lib/python3.12/site-packages (from prompt_toolkit<3.1,>=3.0.41->radian==0.6.11) (0.2.13)
+[2026-12-08T03:43:30.139Z] Requirement already satisfied: cffi>=1.10.0 in /opt/conda/lib/python3.12/site-packages (from rchitect<0.5.0,>=0.4.6->radian==0.6.11) (1.17.1)
+[2026-12-08T03:43:30.139Z] Requirement already satisfied: packaging>=23.0 in /opt/conda/lib/python3.12/site-packages (from rchitect<0.5.0,>=0.4.6->radian==0.6.11) (25.0)
+[2026-12-08T03:43:30.140Z] Requirement already satisfied: pycparser in /opt/conda/lib/python3.12/site-packages (from cffi>=1.10.0->rchitect<0.5.0,>=0.4.6->radian==0.6.11) (2.22)
+[2026-12-08T03:43:30.152Z] Downloading rchitect-0.4.10-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (162 kB)
+[2026-12-08T03:43:30.171Z] Building wheels for collected packages: radian
+[2026-12-08T03:43:30.171Z]   DEPRECATION: Building 'radian' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'radian'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+[2026-12-08T03:43:30.172Z]   Building wheel for radian (setup.py): started
+[2026-12-08T03:43:30.723Z]   Building wheel for radian (setup.py): finished with status 'done'
+[2026-12-08T03:43:30.723Z]   Created wheel for radian: filename=radian-0.6.11-py3-none-any.whl size=54178 sha256=22319db0b8c188d82117b5acf487a663572dd5a34010a211c7f8806b99bfea4c
+[2026-12-08T03:43:30.723Z]   Stored in directory: /home/jovyan/.cache/pip/wheels/98/19/6e/67b1c2d2d22466fc5b53190683d21eb1493577498b84a91e35
+[2026-12-08T03:43:30.725Z] Successfully built radian
+[2026-12-08T03:43:30.974Z] Installing collected packages: rchitect, radian
+[2026-12-08T03:43:31.069Z] 
+[2026-12-08T03:43:31.087Z] Successfully installed radian-0.6.11 rchitect-0.4.10
+[2026-12-08T03:43:49.724Z]  ---> Removed intermediate container 82b33eec9ef8
+ ---> 20b79f175c5a
+Step 12/13 : FROM $_DEV_CONTAINERS_BASE_IMAGE AS dev_containers_target_stage
+[2026-12-08T03:43:49.736Z]  ---> 20b79f175c5a
+Step 13/13 : LABEL devcontainer.metadata="{\"customizations\":{\"vscode\":{\"settings\":{\"python.defaultInterpreterPath\":\"/opt/conda/bin/python\",\"r.consolePath\":\"/opt/conda/bin/radian\",\"r.bracketedPaste\":true,\"r.plot.backend\":\"httpgd\"},\"extensions\":[\"ms-python.python\",\"ms-toolsai.jupyter\",\"ms-python.vscode-pylance\",\"reditorsupport.r\",\"RDebugger.r-debugger\"]}},\"overrideCommand\":false,\"portsAttributes\":{\"8888\":{\"label\":\"JupyterLab\"}},\"forwardPorts\":[8888]}"
+[2026-12-08T03:43:49.831Z]  ---> Running in 896b0dfa0e01
+[2026-12-08T03:44:07.642Z]  ---> Removed intermediate container 896b0dfa0e01
+ ---> 0f0885f6b9c1
+[2026-12-08T03:44:07.650Z] Successfully built 0f0885f6b9c1
+[2026-12-08T03:44:07.664Z] Successfully tagged local/3-jupyter:test
+{"outcome":"success","imageName":["local/3-jupyter:test"]}
+--- build exit: 0 ---
+Entered start.sh with args: bash -lc radian --version; R --version | head -1
+Running hooks in: /usr/local/bin/start-notebook.d as uid: 1000 gid: 100
+Done running hooks in: /usr/local/bin/start-notebook.d
+Running hooks in: /usr/local/bin/before-notebook.d as uid: 1000 gid: 100
+Sourcing shell script: /usr/local/bin/before-notebook.d/10activate-conda-env.sh
+Done running hooks in: /usr/local/bin/before-notebook.d
+Executing the command: bash -lc radian --version; R --version | head -1
+radian version: 0.6.11
+r executable: /opt/conda/lib/R/bin/R
+r version: 4.3.3
+python executable: /opt/conda/bin/python3.12
+python version: 3.12.11
+R version 4.3.3 (2024-02-29) -- "Angel Food Cake"
+--- run exit: 0 ---
