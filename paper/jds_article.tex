@@ -48,7 +48,7 @@
 \begin{frontmatter}
 %\pretitle{}
 
-\title{Container-driven Reproducible Research with Development Containers}
+\title{Container-driven Reproducible Research with\texorpdfstring{\\}{ }Development Containers}
 \runtitle{Container-driven Reproducible Research with Development Containers}
 
 \author[1]{\inits{RP.}\fnms{Ronaldas Paulius} \snm{Lencevi\v{c}ius}\thanksref{c1}\ead{ronaldas@ucsb.edu}}
@@ -544,7 +544,7 @@ Research authors are advised to release their complete codebase on GitHub, inclu
 % \label{lst-dockerhub}
 % \end{listing}
 
-A research compendium is often released as a supplement to a journal or conference article. When a Zenodo DOI tag is released along with the research article, the tag will lead readers to the Zenodo page with reference to the appropriate GitHub release version. Then, readers have the option of using the code only, starting a dev container on their own hardware (local or remote VM), or use GitHub Codespaces. 
+A research compendium is often released as a supplement to a journal or conference article. In the case of archiving with Zenodo, when the article is published, a DOI is typically released alongside it, resolving to the Zenodo page for the appropriate GitHub release version. Readers can then use the code directly, start a dev container on their own hardware (local or remote VM), or use GitHub Codespaces. The compendium for this article is archived on Zenodo \citep{lencevicius_2026_17095774}; its DOI resolves to the latest archived release and links to the corresponding GitHub repository.
 
 Starting a dev container follows the steps described earlier in this work. When using GitHub Codespaces (Figure~\ref{fig:codespaces}), users can select the release tag or branch of the codebase, the machine type (CPU count and system memory), the region where the compute resource runs, and the dev container configuration to enable. Provided that sufficient compute resources are available, Codespaces offers a straightforward way to reproduce the computational environment intended by the author.
 
@@ -776,7 +776,7 @@ The dev container framework outlined in this paper addresses the pressing need f
 \begin{esm}
 \label{supplement}
 \esmtitle{Supplementary Material}
-\esmdescription{The complete set of dev containers, scripts, CI/CD actions, system requirements, and additional tests can be found on our \href{https://github.com/dddlab/container-computing/}{GitHub repository}.}
+\esmdescription{The complete set of dev containers, scripts, CI/CD actions, system requirements, and additional tests can be found on our \href{https://github.com/dddlab/container-computing/}{GitHub repository} and archived at \href{https://doi.org/10.5281/zenodo.17095774}{Zenodo}.}
 \esmfilename{https://github.com/dddlab/container-computing/}
 \end{esm}
 

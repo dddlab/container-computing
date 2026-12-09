@@ -27,11 +27,11 @@ jobs:
         run: make pdf
 
       - name: Rename PDF
-        run: mv paper/jds_article.pdf paper/Lencevicius_Oh_Reproducibility_Devcontainers.pdf
+        run: mv paper/jds_article.pdf Lencevicius_Oh_Container_Manuscript.pdf
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
           name: paper-pdf
-          path: paper/Lencevicius_Oh_Reproducibility_Devcontainers.pdf
+          path: Lencevicius_Oh_Container_Manuscript.pdf
           if-no-files-found: error
