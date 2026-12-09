@@ -4,13 +4,10 @@ on:
   push:
     paths:
       - '.devcontainer/**'
+      - '.github/workflows/build-images.yml'
+  release:
+    types: [published]
   workflow_dispatch:
-  workflow_call:
-    inputs:
-      push_images:
-        description: Push built images to GHCR
-        type: boolean
-        default: false
 
 jobs:
   build:
@@ -64,5 +61,5 @@ jobs:
           imageName: ghcr.io/dddlab/container-computing/${{ matrix.config }}
           imageTag: ${{ github.event_name == 'release' && github.ref_name || github.sha }}
           platform: ${{ matrix.platform }}
-          push: ${{ (github.event_name == 'release' || inputs.push_images) && 'always' || 'never' }}
+          push: ${{ github.event_name == 'release' && 'always' || 'never' }}
           runCmd: ${{ matrix.command }}
