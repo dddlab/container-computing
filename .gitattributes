@@ -1,9 +1,5 @@
 *.py linguist-vendored
-*.tex linguist-vendored
-*.cls linguist-vendored
-*.bst linguist-vendored
-*.bib linguist-vendored
-paper/ linguist-vendored
+paper/** linguist-vendored
 *.yml linguist-detectable=true
 *.yaml linguist-detectable=true
 *.json linguist-detectable=true
