@@ -3,8 +3,7 @@
 *.cls linguist-vendored
 *.bst linguist-vendored
 *.bib linguist-vendored
-Makefile linguist-vendored
-*.mk linguist-vendored
+paper/ linguist-vendored
 *.yml linguist-detectable=true
 *.yaml linguist-detectable=true
 *.json linguist-detectable=true
