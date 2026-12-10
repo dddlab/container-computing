@@ -146,8 +146,8 @@ Python: 3.12.3
 Platform: Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.39
 CPU: x86_64
 CPU count: 96
-OMP_NUM_THREADS: 1
-torch.get_num_threads(): 1
+OMP_NUM_THREADS: 96
+torch.get_num_threads(): 96
 Device: cpu
 float32_matmul_precision: high
 cuda.matmul.allow_tf32: True
@@ -157,14 +157,14 @@ Running test for matrix size: 2048x2048
 Running test for matrix size: 4096x4096
 
 Running test for matrix size: 8192x8192
-                      Matrix Multiplication Test Results                      
-┏━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
-┃ Matrix Size ┃ Reps ┃ Median Time (s) ┃ Min/Max (s)         ┃ Performance   ┃
-┡━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ 2048x2048   │ 5    │ 0.115997        │ 0.115935 / 0.116036 │ 148.11 GFLOPS │
-│ 4096x4096   │ 5    │ 0.930505        │ 0.930385 / 0.931366 │ 147.70 GFLOPS │
-│ 8192x8192   │ 5    │ 7.559157        │ 7.556405 / 7.562709 │ 145.45 GFLOPS │
-└─────────────┴──────┴─────────────────┴─────────────────────┴───────────────┘
+                     Matrix Multiplication Test Results
+┏━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
+┃ Matrix Size ┃ Reps ┃ Median Time (s) ┃ Min/Max (s)         ┃ Performance  ┃
+┡━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
+│ 2048x2048   │ 5    │ 0.001673        │ 0.001640 / 0.001739 │ 10.27 TFLOPS │
+│ 4096x4096   │ 5    │ 0.016260        │ 0.016092 / 0.016350 │ 8.45 TFLOPS  │
+│ 8192x8192   │ 5    │ 0.105776        │ 0.104803 / 0.106266 │ 10.39 TFLOPS │
+└─────────────┴──────┴─────────────────┴─────────────────────┴──────────────┘
 ### Using GPUs
 INFO:    gocryptfs not found, will not be able to use gocryptfs
 PyTorch Matrix Multiplication Test for Large Matrices
@@ -173,8 +173,8 @@ Python: 3.12.3
 Platform: Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.39
 CPU: x86_64
 CPU count: 96
-OMP_NUM_THREADS: 1
-torch.get_num_threads(): 1
+OMP_NUM_THREADS: 96
+torch.get_num_threads(): 96
 Device: cuda
 float32_matmul_precision: high
 cuda.matmul.allow_tf32: True
@@ -189,11 +189,11 @@ Running test for matrix size: 2048x2048
 Running test for matrix size: 4096x4096
 
 Running test for matrix size: 8192x8192
-                      Matrix Multiplication Test Results                      
+                      Matrix Multiplication Test Results
 ┏━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Matrix Size ┃ Reps ┃ Median Time (s) ┃ Min/Max (s)         ┃ Performance   ┃
 ┡━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ 2048x2048   │ 5    │ 0.000066        │ 0.000065 / 0.000072 │ 260.62 TFLOPS │
-│ 4096x4096   │ 5    │ 0.000353        │ 0.000352 / 0.000356 │ 389.64 TFLOPS │
-│ 8192x8192   │ 5    │ 0.002497        │ 0.002494 / 0.002500 │ 440.32 TFLOPS │
+│ 2048x2048   │ 5    │ 0.000065        │ 0.000065 / 0.000071 │ 263.17 TFLOPS │
+│ 4096x4096   │ 5    │ 0.000354        │ 0.000353 / 0.000357 │ 388.26 TFLOPS │
+│ 8192x8192   │ 5    │ 0.002528        │ 0.002527 / 0.002530 │ 434.89 TFLOPS │
 └─────────────┴──────┴─────────────────┴─────────────────────┴───────────────┘
