@@ -1,1 +1,4 @@
 *.py linguist-vendored
+*.tex linguist-vendored
+*.cls linguist-vendored
+*.bst linguist-vendored
