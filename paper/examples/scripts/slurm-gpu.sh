@@ -9,6 +9,8 @@
 
 set -eo pipefail
 
+export OMP_NUM_THREADS=96
+
 cd "$SCRATCH"
 
 module purge
