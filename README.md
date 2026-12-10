@@ -169,9 +169,9 @@ The PyTorch Matrix Multiplication Benchmark is performed over n=5 runs over squa
  | Jetstream2  | CPU    | AMD EPYC Milan 7713 (32 vCPU)       | 2048 × 2048   | 0.008079        | 2.13 TFLOPS        |
  |             |        |                                     | 4096 × 4096   | 0.079327        | 1.73 TFLOPS        |
  |             |        |                                     | 8192 × 8192   | 0.652117        | 1.69 TFLOPS        |
- | Stampede3   | CPU    | Intel Xeon Platinum 8468 (2x48 CPU) | 2048 × 2048   | 0.115997        | 148.11 GFLOPS      |
- |             |        |                                     | 4096 × 4096   | 0.930505        | 147.70 GFLOPS      |
- |             |        |                                     | 8192 × 8192   | 7.559157        | 145.45 GFLOPS      |
+ | Stampede3   | CPU    | Intel Xeon Platinum 8468 (2x48 CPU) | 2048 × 2048   | 0.001673        | 10.27 TFLOPS       |
+ |             |        |                                     | 4096 × 4096   | 0.016260        | 8.45 TFLOPS        |
+ |             |        |                                     | 8192 × 8192   | 0.105776        | 10.39 TFLOPS       |
  | Jetstream2  | GPU    | NVIDIA A100 SXM4 40GB               | 2048 × 2048   | 0.000241        | 71.39 TFLOPS       |
  |             |        |                                     | 4096 × 4096   | 0.001320        | 104.13 TFLOPS      |
  |             |        |                                     | 8192 × 8192   | 0.009625        | 114.24 TFLOPS      |
